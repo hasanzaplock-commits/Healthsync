@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthSync — Your Health Records, Always in Sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#1A535C;--teal-l:#d0eaec;--teal-m:#1A535C;--teal-d:#0f3239;
+  --teal-glow:rgba(26,83,92,0.35);--teal-glow-soft:rgba(26,83,92,0.18);
+  --glass:rgba(26,83,92,0.08);--glass-border:rgba(26,83,92,0.18);
+  --dark:#F7FFF7;--dark-2:#eaf7ea;--dark-3:#ddf0dd;
+  --text-primary:#1A535C;--text-secondary:rgba(26,83,92,0.72);--text-muted:rgba(26,83,92,0.45);
+  --card-bg:rgba(26,83,92,0.06);--card-border:rgba(26,83,92,0.12);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Inter',sans-serif;background:#F7FFF7;color:#1A535C;overflow-x:hidden;line-height:1.6}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#F7FFF7}
+::-webkit-scrollbar-thumb{background:#1A535C;border-radius:2px}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease}
+#navbar.scrolled{background:rgba(247,255,247,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,83,92,0.15)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--teal),var(--teal-m));border-radius:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px var(--teal-glow)}
+.logo-icon i{font-size:17px;color:#fff}
+.logo-name{font-size:17px;font-weight:600;color:#1A535C;letter-spacing:-0.03em}
+.logo-name span{color:var(--teal-m)}
+#navbar .nav-links{display:flex;gap:2px}
+#navbar .nav-link{padding:7px 14px;font-size:13px;color:var(--text-secondary);border:none;background:none;cursor:pointer;border-radius:8px;transition:all .2s;text-decoration:none;font-weight:400}
+#navbar .nav-link:hover{color:#1A535C;background:rgba(26,83,92,0.08)}
+#navbar .nav-right{display:flex;gap:10px;align-items:center}
+.btn-ghost{padding:8px 18px;border:1px solid rgba(26,83,92,0.25);border-radius:8px;font-size:13px;cursor:pointer;background:transparent;color:#1A535C;transition:all .2s;font-family:'Inter',sans-serif;font-weight:400}
+.btn-ghost:hover{border-color:#1A535C;color:#1A535C;background:rgba(26,83,92,0.08)}
+.btn-nav-cta{padding:8px 18px;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-m));color:#fff;transition:all .2s;font-family:'Inter',sans-serif;box-shadow:0 0 20px var(--teal-glow-soft)}
+.btn-nav-cta:hover{box-shadow:0 0 30px var(--teal-glow);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 48px 80px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(26,83,92,0.12) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 80% 80%,rgba(26,83,92,0.07) 0%,transparent 60%),linear-gradient(180deg,#F7FFF7 0%,#eaf7ea 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:blobFloat 8s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:rgba(26,83,92,0.08);top:-100px;left:-100px;animation-delay:0s}
+.blob-2{width:400px;height:400px;background:rgba(26,83,92,0.06);bottom:-50px;right:-50px;animation-delay:-3s}
+.blob-3{width:300px;height:300px;background:rgba(26,83,92,0.05);top:40%;left:40%;animation-delay:-6s}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-20px) scale(1.05)}66%{transform:translate(-15px,15px) scale(0.97)}}
+
+.particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;width:2px;height:2px;background:rgba(26,83,92,0.35);border-radius:50%;animation:particleFloat linear infinite}
+@keyframes particleFloat{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:.5}100%{transform:translateY(-20px) translateX(30px);opacity:0}}
+
+.hero-inner{display:flex;align-items:center;gap:60px;width:100%;max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.hero-left{flex:1;max-width:580px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(26,83,92,0.1);border:1px solid rgba(26,83,92,0.25);color:#1A535C;font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:24px;animation:fadeUp .8s ease both}
+.hero-eyebrow i{font-size:13px}
+.hero-title{font-size:52px;font-weight:600;line-height:1.1;margin-bottom:20px;letter-spacing:-0.03em;animation:fadeUp .8s .1s ease both}
+.hero-title .gradient-text{background:linear-gradient(135deg,#1A535C 0%,#2a7a8a 60%,#1A535C 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:16px;color:var(--text-secondary);line-height:1.75;margin-bottom:36px;animation:fadeUp .8s .2s ease both;font-weight:300}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;animation:fadeUp .8s .3s ease both}
+.btn-hero-primary{padding:14px 28px;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-m));color:#fff;transition:all .25s;display:flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;box-shadow:0 0 40px var(--teal-glow),0 4px 20px rgba(0,0,0,0.3);position:relative;overflow:hidden}
+.btn-hero-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);opacity:0;transition:opacity .2s}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px var(--teal-glow),0 8px 30px rgba(0,0,0,0.4)}
+.btn-hero-primary:hover::after{opacity:1}
+.btn-hero-secondary{padding:14px 28px;border:1px solid rgba(26,83,92,0.25);border-radius:10px;font-size:14px;cursor:pointer;background:rgba(26,83,92,0.06);color:#1A535C;transition:all .25s;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:8px;backdrop-filter:blur(10px)}
+.btn-hero-secondary:hover{border-color:#1A535C;color:#1A535C;background:rgba(26,83,92,0.12);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:36px;animation:fadeUp .8s .4s ease both}
+.hstat{position:relative;padding-left:16px}
+.hstat::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--teal-m),transparent);border-radius:2px}
+.hstat-val{font-size:22px;font-weight:600;color:#1A535C;letter-spacing:-0.02em}
+.hstat-label{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+/* HERO MOCKUP */
+.hero-right{flex:0 0 420px;position:relative;animation:fadeLeft .9s .2s ease both}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.mockup-wrap{position:relative}
+.mockup-glow{position:absolute;inset:-40px;background:radial-gradient(ellipse at center,rgba(26,83,92,0.15) 0%,transparent 70%);pointer-events:none;animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.6}50%{opacity:1}}
+.main-card{background:rgba(247,255,247,0.92);border:1px solid rgba(26,83,92,0.2);border-radius:20px;padding:24px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:relative;z-index:2;box-shadow:0 40px 80px rgba(26,83,92,0.15),0 0 0 1px rgba(26,83,92,0.06)}
+.mc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mc-title{font-size:13px;font-weight:500;color:rgba(26,83,92,0.7)}
+.mc-badge{display:flex;align-items:center;gap:5px;background:rgba(29,158,117,0.15);border:1px solid rgba(29,158,117,0.25);color:var(--teal-m);font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-m);animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(29,158,117,0.5)}50%{box-shadow:0 0 0 6px rgba(29,158,117,0)}}
+.patient-name{font-size:17px;font-weight:600;color:#1A535C;margin-bottom:4px;letter-spacing:-0.02em}
+.patient-meta{font-size:12px;color:var(--text-muted);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.meta-dot{width:3px;height:3px;border-radius:50%;background:var(--text-muted)}
+.rec-list{display:flex;flex-direction:column;gap:8px}
+.rec-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(26,83,92,0.05);border:1px solid rgba(26,83,92,0.1);border-radius:12px;transition:all .2s;cursor:pointer}
+.rec-item:hover{background:rgba(26,83,92,0.1);border-color:rgba(26,83,92,0.25)}
+.rec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ri-teal{background:rgba(26,83,92,0.15);border:1px solid rgba(26,83,92,0.25)}
+.ri-blue{background:rgba(56,122,200,0.2);border:1px solid rgba(56,122,200,0.3)}
+.ri-amber{background:rgba(186,117,23,0.2);border:1px solid rgba(186,117,23,0.3)}
+.rec-icon i{font-size:15px}
+.ri-teal i{color:#1A535C}
+.ri-blue i{color:#85B7EB}
+.ri-amber i{color:#EF9F27}
+.rec-info{flex:1}
+.rec-name{font-size:12px;font-weight:500;color:#1A535C}
+.rec-date{font-size:11px;color:var(--text-muted);margin-top:1px}
+.rec-tag{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.rt-lab{background:rgba(26,83,92,0.12);color:#1A535C}
+.rt-rx{background:rgba(56,122,200,0.2);color:#85B7EB}
+.rt-xray{background:rgba(186,117,23,0.2);color:#EF9F27}
+
+/* FLOATING CARDS */
+.float-card{position:absolute;background:rgba(247,255,247,0.95);border:1px solid rgba(26,83,92,0.2);border-radius:14px;padding:12px 16px;backdrop-filter:blur(16px);z-index:3;box-shadow:0 20px 40px rgba(26,83,92,0.15)}
+.fc-1{top:-24px;right:-30px;animation:floatCard1 4s ease-in-out infinite}
+.fc-2{bottom:30px;left:-40px;animation:floatCard2 5s ease-in-out infinite}
+@keyframes floatCard1{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes floatCard2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(8px) rotate(-2deg)}}
+.fc-label{font-size:10px;color:var(--text-muted);margin-bottom:4px}
+.fc-val{font-size:16px;font-weight:600;color:#1A535C}
+.fc-sub{font-size:10px;color:var(--teal-m);margin-top:2px;display:flex;align-items:center;gap:4px}
+.fc-sub i{font-size:11px}
+.fc-perm{display:flex;align-items:center;gap:8px}
+.fc-perm-icon{width:26px;height:26px;border-radius:50%;background:rgba(26,83,92,0.12);display:flex;align-items:center;justify-content:center}
+.fc-perm-icon i{font-size:13px;color:var(--teal-m)}
+.fc-perm-text{font-size:11px;color:var(--text-secondary)}
+.fc-perm-name{font-weight:500;color:#1A535C;font-size:12px}
+
+/* TRUST BAR */
+.trust-bar{padding:28px 48px;background:#1A535C;border-top:1px solid rgba(26,83,92,0.2);border-bottom:1px solid rgba(26,83,92,0.2);backdrop-filter:blur(10px)}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.trust-label{font-size:12px;color:rgba(247,255,247,0.7);font-weight:400}
+.trust-items{display:flex;gap:32px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#F7FFF7}
+.trust-item i{font-size:15px;color:#F7FFF7}
+
+/* SECTION BASE */
+.section{padding:100px 48px;position:relative;overflow:hidden}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:64px}
+.section-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(26,83,92,0.1);border:1px solid rgba(26,83,92,0.22);color:#1A535C;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.section-title{font-size:38px;font-weight:600;letter-spacing:-0.03em;color:#1A535C;margin-bottom:16px;line-height:1.15}
+.section-sub{font-size:16px;color:var(--text-secondary);max-width:520px;margin:0 auto;line-height:1.75;font-weight:300}
+
+/* FEATURES */
+.features-section{background:linear-gradient(180deg,#F7FFF7 0%,#eaf7ea 100%)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.feat-card{
+  background:#fff;
+  border:1px solid rgba(26,83,92,0.12);
+  border-radius:18px;
+  padding:28px;
+  transition:background .35s ease, border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+.feat-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#1A535C 0%,#0f3239 100%);
+  opacity:0;
+  transition:opacity .35s ease;
+  border-radius:18px;
+  z-index:0;
+}
+.feat-card:hover{
+  transform:translateY(-6px);
+  border-color:#1A535C;
+  box-shadow:0 20px 50px rgba(26,83,92,0.25), 0 0 0 1px rgba(26,83,92,0.3);
+}
+.feat-card:hover::before{opacity:1}
+.feat-card > *{position:relative;z-index:1}
+.feat-icon-wrap{
+  width:46px;height:46px;border-radius:12px;
+  background:rgba(26,83,92,0.1);
+  border:1px solid rgba(26,83,92,0.2);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;
+  transition:background .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.feat-card:hover .feat-icon-wrap{
+  background:rgba(247,255,247,0.18);
+  border-color:rgba(247,255,247,0.35);
+  box-shadow:0 0 18px rgba(247,255,247,0.15);
+}
+.feat-icon-wrap i{font-size:22px;color:#1A535C;transition:color .35s ease}
+.feat-card:hover .feat-icon-wrap i{color:#F7FFF7}
+.feat-title{font-size:15px;font-weight:500;color:#1A535C;margin-bottom:8px;transition:color .35s ease}
+.feat-card:hover .feat-title{color:#F7FFF7}
+.feat-desc{font-size:13px;color:rgba(26,83,92,0.72);line-height:1.7;font-weight:300;transition:color .35s ease}
+.feat-card:hover .feat-desc{color:rgba(247,255,247,0.8)}
+
+/* HOW IT WORKS */
+.how-section{background:linear-gradient(180deg,#1A535C 0%,#0f3239 100%);position:relative}
+.how-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(247,255,247,0.3),transparent)}
+.how-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.how-connector{
+  position:absolute;top:52px;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(247,255,247,0.12),rgba(247,255,247,0.25),rgba(247,255,247,0.12),transparent);
+  z-index:0;
+}
+.how-connector-fill{
+  position:absolute;top:52px;left:10%;height:1px;width:0;
+  background:linear-gradient(90deg,rgba(247,255,247,0.8),rgba(247,255,247,0.3));
+  z-index:1;
+  transition:width 1.6s cubic-bezier(0.4,0,0.2,1);
+}
+.how-grid.steps-visible .how-connector-fill{width:80%}
+.how-step{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:0 16px 0;position:relative;z-index:2;
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.how-step.step-visible{opacity:1;transform:translateY(0)}
+.how-step:nth-child(3){transition-delay:.1s}
+.how-step:nth-child(4){transition-delay:.28s}
+.how-step:nth-child(5){transition-delay:.46s}
+.how-step:nth-child(6){transition-delay:.64s}
+.how-step:nth-child(7){transition-delay:.82s}
+.step-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(247,255,247,0.12);
+  border:1px solid rgba(247,255,247,0.3);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+  transition:background .3s ease, box-shadow .3s ease, border-color .3s ease;
+  position:relative;flex-shrink:0;
+}
+.step-circle::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:1px solid rgba(247,255,247,0.1);
+  transition:inset .3s ease, border-color .3s ease;
+}
+.how-step:hover .step-circle{background:rgba(247,255,247,0.22);box-shadow:0 0 30px rgba(247,255,247,0.2);border-color:#F7FFF7}
+.how-step:hover .step-circle::before{inset:-8px;border-color:rgba(247,255,247,0.15)}
+.step-circle i{font-size:20px;color:#F7FFF7}
+.step-num-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#F7FFF7;font-size:10px;font-weight:600;color:#1A535C;display:flex;align-items:center;justify-content:center}
+.step-title{font-size:13px;font-weight:500;color:#F7FFF7;margin-bottom:8px}
+.step-desc{font-size:12px;color:rgba(247,255,247,0.72);line-height:1.65;font-weight:300}
+.step-role-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px;margin-top:10px}
+.srb-patient{background:rgba(247,255,247,0.15);color:#F7FFF7;border:1px solid rgba(247,255,247,0.25)}
+.srb-doctor{background:rgba(247,255,247,0.1);color:#d0eaec;border:1px solid rgba(247,255,247,0.2)}
+
+/* ROLES */
+.roles-section{background:linear-gradient(180deg,#eaf7ea 0%,#F7FFF7 100%);position:relative}
+.roles-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(26,83,92,0.25),transparent)}
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.role-card{
+  background:#fff;
+  border:1px solid rgba(26,83,92,0.1);
+  border-radius:22px;
+  padding:36px 32px 28px;
+  transition:transform .35s cubic-bezier(0.34,1.56,0.64,1), box-shadow .35s ease, border-color .35s ease;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.role-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  background:var(--role-gradient);
+  opacity:0;
+  transition:opacity .35s ease;
+  border-radius:0 0 22px 22px;
+}
+.role-card:hover{transform:translateY(-10px);border-color:rgba(26,83,92,0.18)}
+.role-card:hover::after{opacity:1}
+.role-card.rc-patient{--role-gradient:linear-gradient(90deg,#1A535C,#2a7a8a)}
+.role-card.rc-doctor{--role-gradient:linear-gradient(90deg,#185FA5,#378ADD)}
+.role-card.rc-admin{--role-gradient:linear-gradient(90deg,#854F0B,#EF9F27)}
+.role-card.rc-patient:hover{box-shadow:0 24px 60px rgba(26,83,92,0.14), 0 0 0 1px rgba(26,83,92,0.08), 0 0 40px rgba(26,83,92,0.06)}
+.role-card.rc-doctor:hover{box-shadow:0 24px 60px rgba(24,95,165,0.12), 0 0 0 1px rgba(24,95,165,0.08), 0 0 40px rgba(24,95,165,0.05)}
+.role-card.rc-admin:hover{box-shadow:0 24px 60px rgba(133,79,11,0.1), 0 0 0 1px rgba(133,79,11,0.08), 0 0 40px rgba(133,79,11,0.04)}
+.role-icon-wrap{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:transform .35s ease, box-shadow .35s ease}
+.riw-patient{background:rgba(26,83,92,0.08);border:1px solid rgba(26,83,92,0.16)}
+.riw-doctor{background:rgba(24,95,165,0.1);border:1px solid rgba(24,95,165,0.2)}
+.riw-admin{background:rgba(133,79,11,0.1);border:1px solid rgba(133,79,11,0.2)}
+.riw-patient i{color:#1A535C}
+.riw-doctor i{color:#4a90d9}
+.riw-admin i{color:#d4820a}
+.role-icon-wrap i{font-size:24px}
+.role-card:hover .riw-patient{box-shadow:0 0 20px rgba(26,83,92,0.2);transform:scale(1.06)}
+.role-card:hover .riw-doctor{box-shadow:0 0 20px rgba(24,95,165,0.18);transform:scale(1.06)}
+.role-card:hover .riw-admin{box-shadow:0 0 20px rgba(133,79,11,0.15);transform:scale(1.06)}
+.role-name{font-size:18px;font-weight:600;color:#1A535C;margin-bottom:16px;letter-spacing:-0.02em}
+.can-list{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.can-item{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:rgba(26,83,92,0.7);line-height:1.5}
+.can-item .ci-icon{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ci-check{background:rgba(26,83,92,0.1)}
+.ci-check i{font-size:10px;color:#1A535C}
+.cannot-divider{height:1px;background:rgba(26,83,92,0.08);margin:16px 0}
+.cannot-label{font-size:10px;color:rgba(26,83,92,0.4);font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.cant-item{display:flex;align-items:center;gap:9px;font-size:12px;color:rgba(26,83,92,0.38);margin-bottom:6px}
+.cant-item i{font-size:13px;color:rgba(26,83,92,0.22)}
+.role-cta{
+  margin-top:24px;width:100%;padding:12px 16px;
+  border:none;
+  border-radius:10px;
+  font-size:13px;font-weight:500;
+  cursor:pointer;
+  background:#1A535C;
+  color:#F7FFF7;
+  transition:background .22s ease, transform .22s ease, box-shadow .22s ease;
+  font-family:'Inter',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  letter-spacing:0.01em;
+}
+.role-cta:hover{
+  background:#0f3239;
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(26,83,92,0.28), 0 0 0 1px rgba(26,83,92,0.15);
+}
+.role-card.rc-doctor .role-cta{background:#185FA5;color:#fff}
+.role-card.rc-doctor .role-cta:hover{background:#134d87;box-shadow:0 8px 24px rgba(24,95,165,0.28)}
+.role-card.rc-admin .role-cta{background:#854F0B;color:#fff}
+.role-card.rc-admin .role-cta:hover{background:#6a3f09;box-shadow:0 8px 24px rgba(133,79,11,0.28)}
+
+/* CONTACT */
+.contact-section{background:linear-gradient(180deg,#F7FFF7 0%,#eaf7ea 100%);position:relative}
+.contact-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(26,83,92,0.2),transparent)}
+.contact-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start}
+.contact-form-wrap{background:#fff;border:1px solid rgba(26,83,92,0.12);border-radius:20px;padding:36px}
+.form-row{margin-bottom:16px}
+.form-label{font-size:12px;font-weight:500;color:rgba(26,83,92,0.7);margin-bottom:7px;display:block}
+.form-input{width:100%;padding:11px 14px;border:1px solid rgba(26,83,92,0.18);border-radius:10px;font-size:13px;color:#0d3540;background:#fff;outline:none;transition:all .2s;font-family:'Inter',sans-serif;font-weight:400}
+.form-input::placeholder{color:rgba(26,83,92,0.42)}
+.form-input:focus{border-color:#1A535C;background:#fff;box-shadow:0 0 0 3px rgba(26,83,92,0.1)}
+textarea.form-input{resize:vertical;min-height:100px}
+select.form-input option{background:#F7FFF7;color:#1A535C}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-submit{width:100%;padding:13px;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-m));color:#fff;transition:all .25s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 30px var(--teal-glow-soft)}
+.btn-submit:hover{box-shadow:0 0 50px var(--teal-glow);transform:translateY(-1px)}
+.contact-right{display:flex;flex-direction:column;gap:14px}
+.ci-card{background:#fff;border:1px solid rgba(26,83,92,0.12);border-radius:16px;padding:20px 22px;transition:all .25s}
+.ci-card:hover{background:#F7FFF7;border-color:rgba(26,83,92,0.25);transform:translateX(4px)}
+.ci-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ci-icon{width:34px;height:34px;border-radius:10px;background:rgba(26,83,92,0.1);border:1px solid rgba(26,83,92,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-icon i{font-size:16px;color:#1A535C}
+.ci-title{font-size:13px;font-weight:500;color:#1A535C}
+.ci-body{font-size:12px;color:var(--text-secondary);line-height:1.65;font-weight:300}
+
+/* FOOTER */
+footer{background:#1A535C;border-top:1px solid rgba(26,83,92,0.2);padding:40px 48px}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand-icon{width:28px;height:28px;background:#F7FFF7;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.footer-brand-icon i{font-size:13px;color:#1A535C}
+.footer-brand-name{font-size:14px;font-weight:500;color:#F7FFF7}
+.footer-links{display:flex;gap:24px}
+.footer-link{font-size:13px;color:rgba(247,255,247,0.6);cursor:pointer;transition:color .2s}
+.footer-link:hover{color:#F7FFF7}
+.footer-copy{font-size:12px;color:rgba(247,255,247,0.55)}
+
+/* LOGIN MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,83,92,0.5);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:2000}
+.modal-overlay.open{display:flex}
+.modal-box{background:#F7FFF7;border:1px solid rgba(26,83,92,0.2);border-radius:20px;padding:36px;width:380px;position:relative;box-shadow:0 40px 80px rgba(26,83,92,0.25),0 0 60px rgba(26,83,92,0.1);animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;border:none;background:rgba(26,83,92,0.08);cursor:pointer;font-size:14px;color:#1A535C;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:rgba(26,83,92,0.15);color:#1A535C}
+.modal-logo{display:flex;align-items:center;gap:9px;margin-bottom:24px}
+.modal-logo-icon{width:30px;height:30px;background:#1A535C;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.modal-logo-icon i{font-size:14px;color:#fff}
+.modal-logo-name{font-size:16px;font-weight:600;color:#1A535C;letter-spacing:-0.02em}
+.modal-title{font-size:17px;font-weight:600;color:#1A535C;margin-bottom:6px;letter-spacing:-0.02em}
+.modal-sub{font-size:13px;color:var(--text-secondary);margin-bottom:22px;font-weight:300}
+.role-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.role-opt{border:1px solid rgba(26,83,92,0.15);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:rgba(26,83,92,0.04);transition:all .2s}
+.role-opt:hover{background:rgba(26,83,92,0.08);border-color:rgba(26,83,92,0.25)}
+.role-opt.sel{border-color:#1A535C;background:rgba(26,83,92,0.12);box-shadow:0 0 20px rgba(26,83,92,0.1)}
+.role-opt i{font-size:20px;color:rgba(26,83,92,0.5);display:block;margin-bottom:6px;transition:color .2s}
+.role-opt.sel i{color:#1A535C}
+.role-opt span{font-size:11px;color:rgba(26,83,92,0.65);font-weight:500;transition:color .2s}
+.role-opt.sel span{color:#1A535C}
+.modal-input{width:100%;padding:11px 14px;border:1px solid rgba(26,83,92,0.15);border-radius:10px;font-size:13px;color:#1A535C;background:#fff;outline:none;margin-bottom:10px;font-family:'Inter',sans-serif;transition:all .2s}
+.modal-input::placeholder{color:rgba(26,83,92,0.35)}
+.modal-input:focus{border-color:#1A535C;box-shadow:0 0 0 3px rgba(26,83,92,0.1)}
+.btn-modal-submit{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-m));color:#fff;transition:all .25s;font-family:'Inter',sans-serif;box-shadow:0 0 30px var(--teal-glow-soft)}
+.btn-modal-submit:hover{box-shadow:0 0 40px var(--teal-glow);transform:translateY(-1px)}
+.modal-footer-text{text-align:center;margin-top:14px;font-size:12px;color:rgba(26,83,92,0.5)}
+.modal-footer-text a{color:#1A535C;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.modal-footer-text a:hover{opacity:.8}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+.how-section .section-eyebrow{background:rgba(247,255,247,0.12);border-color:rgba(247,255,247,0.25);color:#F7FFF7}
+.how-section .section-title{color:#F7FFF7}
+.how-section .section-sub{color:rgba(247,255,247,0.72)}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD STYLES (injected)
+═══════════════════════════════════════════ */
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#1A535C;--teal-l:#d0eaec;--teal-m:#1A535C;--teal-d:#0f3239;
+  --teal-glow:rgba(26,83,92,0.35);--teal-glow-soft:rgba(26,83,92,0.18);
+  --glass:rgba(26,83,92,0.08);--glass-border:rgba(26,83,92,0.18);
+  --bg:#F7FFF7;--bg-2:#eaf7ea;--bg-3:#ddf0dd;
+  --text:#1A535C;--text-s:rgba(26,83,92,0.72);--text-m:rgba(26,83,92,0.45);
+  --card:#fff;--card-border:rgba(26,83,92,0.12);
+  --sidebar-w:240px;--topbar-h:64px;
+  --blue:#185FA5;--amber:#d4820a;--green:#1A8C5C;--rose:#C0392B;
+}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+
+/* ───── AUTH SCREEN ───── */
+#auth-screen{
+  position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;
+  z-index:9999;flex-direction:column;gap:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(26,83,92,0.12) 0%,transparent 70%),
+             radial-gradient(ellipse 50% 50% at 80% 80%,rgba(26,83,92,0.07) 0%,transparent 60%),
+             linear-gradient(180deg,#F7FFF7 0%,#eaf7ea 100%);
+}
+#auth-screen.hidden{display:none}
+.auth-card{
+  background:rgba(255,255,255,0.92);border:1px solid rgba(26,83,92,0.18);
+  border-radius:22px;padding:40px;width:400px;
+  box-shadow:0 40px 80px rgba(26,83,92,0.18),0 0 60px rgba(26,83,92,0.08);
+  animation:authIn .4s cubic-bezier(0.34,1.2,0.64,1);
+  backdrop-filter:blur(20px);
+}
+@keyframes authIn{from{opacity:0;transform:scale(0.94) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.auth-logo{display:flex;align-items:center;gap:9px;margin-bottom:28px}
+.auth-logo-icon{width:34px;height:34px;background:linear-gradient(135deg,#1A535C,#0f3239);border-radius:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px var(--teal-glow)}
+.auth-logo-icon i{font-size:17px;color:#fff}
+.auth-logo-name{font-size:18px;font-weight:600;color:#1A535C;letter-spacing:-0.03em}
+.auth-title{font-size:20px;font-weight:600;color:#1A535C;margin-bottom:6px;letter-spacing:-0.02em}
+.auth-sub{font-size:13px;color:var(--text-s);margin-bottom:24px;font-weight:300}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.role-btn{border:1px solid rgba(26,83,92,0.14);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;background:rgba(26,83,92,0.04);transition:all .2s}
+.role-btn:hover{background:rgba(26,83,92,0.09);border-color:rgba(26,83,92,0.3)}
+.role-btn.active{border-color:#1A535C;background:rgba(26,83,92,0.12);box-shadow:0 0 20px rgba(26,83,92,0.1)}
+.role-btn i{font-size:22px;color:rgba(26,83,92,0.45);display:block;margin-bottom:6px;transition:color .2s}
+.role-btn.active i{color:#1A535C}
+.role-btn span{font-size:11px;color:rgba(26,83,92,0.6);font-weight:500;transition:color .2s}
+.role-btn.active span{color:#1A535C}
+.auth-input{width:100%;padding:11px 14px;border:1px solid rgba(26,83,92,0.16);border-radius:10px;font-size:13px;color:#1A535C;background:#fff;outline:none;margin-bottom:10px;font-family:'Inter',sans-serif;transition:all .2s}
+.auth-input::placeholder{color:rgba(26,83,92,0.35)}
+.auth-input:focus{border-color:#1A535C;box-shadow:0 0 0 3px rgba(26,83,92,0.1)}
+.btn-auth{width:100%;padding:13px;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;background:linear-gradient(135deg,#1A535C,#0f3239);color:#fff;transition:all .25s;font-family:'Inter',sans-serif;box-shadow:0 0 30px var(--teal-glow-soft);margin-top:4px}
+.btn-auth:hover{box-shadow:0 0 40px var(--teal-glow);transform:translateY(-1px)}
+.auth-toggle{text-align:center;margin-top:14px;font-size:12px;color:rgba(26,83,92,0.5)}
+.auth-toggle a{color:#1A535C;cursor:pointer;font-weight:500}
+
+/* ───── APP SHELL ───── */
+#app{display:none;height:100vh;overflow:hidden}
+#app.visible{display:flex}
+
+/* ───── SIDEBAR ───── */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:linear-gradient(180deg,#1A535C 0%,#0f3239 100%);
+  display:flex;flex-direction:column;
+  height:100vh;overflow:hidden;
+  position:relative;z-index:100;
+  transition:width .3s ease,transform .3s ease;
+  box-shadow:4px 0 24px rgba(26,83,92,0.2);
+}
+.sidebar.collapsed{width:0;transform:translateX(calc(-1 * var(--sidebar-w)));position:fixed}
+.sb-logo{display:flex;align-items:center;gap:9px;padding:20px 20px 16px;border-bottom:1px solid rgba(247,255,247,0.1)}
+.sb-logo-icon{width:30px;height:30px;background:rgba(247,255,247,0.15);border:1px solid rgba(247,255,247,0.25);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-logo-icon i{font-size:15px;color:#F7FFF7}
+.sb-logo-name{font-size:15px;font-weight:600;color:#F7FFF7;letter-spacing:-0.02em;white-space:nowrap}
+.sb-role-badge{margin:12px 16px;padding:8px 12px;background:rgba(247,255,247,0.1);border:1px solid rgba(247,255,247,0.15);border-radius:10px;display:flex;align-items:center;gap:8px}
+.sb-role-badge i{font-size:15px;color:rgba(247,255,247,0.7)}
+.sb-role-text{font-size:11px;color:rgba(247,255,247,0.6);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.sb-nav{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.sb-nav::-webkit-scrollbar{width:0}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:all .2s;white-space:nowrap;border:1px solid transparent}
+.sb-item:hover{background:rgba(247,255,247,0.1);border-color:rgba(247,255,247,0.1)}
+.sb-item.active{background:rgba(247,255,247,0.18);border-color:rgba(247,255,247,0.2);box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.sb-item i{font-size:17px;color:rgba(247,255,247,0.65);flex-shrink:0;transition:color .2s}
+.sb-item:hover i,.sb-item.active i{color:#F7FFF7}
+.sb-item span{font-size:13px;color:rgba(247,255,247,0.7);font-weight:400;transition:color .2s}
+.sb-item:hover span,.sb-item.active span{color:#F7FFF7;font-weight:500}
+.sb-divider{height:1px;background:rgba(247,255,247,0.08);margin:8px 10px}
+.sb-user{padding:14px 16px;border-top:1px solid rgba(247,255,247,0.1);display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .2s;border-radius:0}
+.sb-user:hover{background:rgba(247,255,247,0.08)}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:rgba(247,255,247,0.2);border:1px solid rgba(247,255,247,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:600;color:#F7FFF7}
+.sb-user-info{flex:1;min-width:0}
+.sb-user-name{font-size:13px;font-weight:500;color:#F7FFF7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user-role{font-size:11px;color:rgba(247,255,247,0.5);margin-top:1px}
+.sb-user-logout{font-size:15px;color:rgba(247,255,247,0.4);cursor:pointer;transition:color .2s}
+.sb-user-logout:hover{color:#F7FFF7}
+
+/* ───── MAIN AREA ───── */
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+
+/* ───── TOPBAR ───── */
+.topbar{
+  height:var(--topbar-h);flex-shrink:0;
+  background:rgba(247,255,247,0.95);border-bottom:1px solid rgba(26,83,92,0.1);
+  display:flex;align-items:center;gap:12px;padding:0 24px;
+  backdrop-filter:blur(20px);position:relative;z-index:50;
+}
+.topbar-menu-btn{width:36px;height:36px;border:1px solid rgba(26,83,92,0.14);border-radius:9px;display:none;align-items:center;justify-content:center;cursor:pointer;background:transparent;transition:all .2s;color:var(--text);font-size:17px}
+.topbar-menu-btn:hover{background:rgba(26,83,92,0.06)}
+.topbar-title{font-size:15px;font-weight:600;color:#1A535C;letter-spacing:-0.02em}
+.topbar-search{flex:1;max-width:340px;margin:0 16px;position:relative}
+.topbar-search input{width:100%;padding:9px 14px 9px 38px;border:1px solid rgba(26,83,92,0.14);border-radius:10px;font-size:13px;color:#1A535C;background:rgba(26,83,92,0.04);outline:none;font-family:'Inter',sans-serif;transition:all .2s}
+.topbar-search input::placeholder{color:rgba(26,83,92,0.35)}
+.topbar-search input:focus{border-color:#1A535C;background:#fff;box-shadow:0 0 0 3px rgba(26,83,92,0.08)}
+.topbar-search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:rgba(26,83,92,0.4)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tb-btn{width:36px;height:36px;border:1px solid rgba(26,83,92,0.12);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;transition:all .2s;position:relative;color:var(--text);font-size:17px}
+.tb-btn:hover{background:rgba(26,83,92,0.06);border-color:rgba(26,83,92,0.22)}
+.notif-badge{position:absolute;top:6px;right:6px;width:7px;height:7px;background:#C0392B;border-radius:50%;border:1.5px solid var(--bg)}
+.tb-profile{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(26,83,92,0.12);border-radius:10px;cursor:pointer;transition:all .2s;background:transparent;position:relative}
+.tb-profile:hover{background:rgba(26,83,92,0.06);border-color:rgba(26,83,92,0.22)}
+.tb-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1A535C,#0f3239);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#F7FFF7}
+.tb-name{font-size:13px;font-weight:500;color:#1A535C}
+.tb-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid rgba(26,83,92,0.14);border-radius:12px;padding:6px;width:180px;box-shadow:0 20px 40px rgba(26,83,92,0.14);display:none;z-index:200;animation:dropIn .2s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.tb-profile.open .tb-dropdown{display:block}
+.dd-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text-s);transition:all .2s}
+.dd-item:hover{background:rgba(26,83,92,0.06);color:#1A535C}
+.dd-item i{font-size:15px}
+.dd-item.danger{color:#C0392B}
+.dd-item.danger:hover{background:rgba(192,57,43,0.06)}
+.dd-sep{height:1px;background:rgba(26,83,92,0.08);margin:4px 0}
+
+/* ───── CONTENT ───── */
+.content-area{flex:1;overflow-y:auto;padding:28px;background:linear-gradient(180deg,#F7FFF7 0%,#eaf7ea 100%)}
+.panel{display:none}
+.panel.active{display:block;animation:panelIn .3s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page-header{margin-bottom:28px}
+.page-title{font-size:22px;font-weight:600;color:#1A535C;letter-spacing:-0.025em;margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--text-s);font-weight:300}
+
+/* ───── STAT CARDS ───── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{
+  background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:16px;
+  padding:20px 22px;display:flex;align-items:flex-start;gap:14px;
+  transition:all .25s;cursor:pointer;position:relative;overflow:hidden;
+}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--stat-color,#1A535C);opacity:0;transition:opacity .25s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(26,83,92,0.12);border-color:rgba(26,83,92,0.18)}
+.stat-card:hover::after{opacity:1}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--stat-bg,rgba(26,83,92,0.08));border:1px solid var(--stat-border,rgba(26,83,92,0.15))}
+.stat-icon i{font-size:21px;color:var(--stat-ic,#1A535C)}
+.stat-body{flex:1}
+.stat-val{font-size:26px;font-weight:600;color:#1A535C;letter-spacing:-0.03em;line-height:1}
+.stat-label{font-size:12px;color:var(--text-m);margin-top:4px}
+.stat-delta{font-size:11px;font-weight:500;margin-top:8px;display:flex;align-items:center;gap:4px}
+.delta-up{color:#1A8C5C}
+.delta-down{color:#C0392B}
+
+/* ───── SECTION HEADERS ───── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-title{font-size:15px;font-weight:600;color:#1A535C;letter-spacing:-0.02em}
+.sec-link{font-size:12px;color:var(--text-s);cursor:pointer;display:flex;align-items:center;gap:4px;transition:color .2s}
+.sec-link:hover{color:#1A535C}
+
+/* ───── CARDS ───── */
+.card{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:16px;padding:20px;margin-bottom:14px}
+.card-sm{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:14px;padding:16px 18px}
+.glass-card{background:rgba(255,255,255,0.8);border:1px solid rgba(26,83,92,0.1);border-radius:16px;padding:20px;backdrop-filter:blur(10px)}
+
+/* ───── GRID LAYOUTS ───── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.col-7-5{display:grid;grid-template-columns:7fr 5fr;gap:14px}
+
+/* ───── LIST ITEMS ───── */
+.list-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(26,83,92,0.06);transition:all .2s;cursor:pointer}
+.list-item:last-child{border-bottom:none;padding-bottom:0}
+.list-item:hover{background:rgba(26,83,92,0.02);margin:0 -4px;padding:12px 4px;border-radius:8px;border-bottom-color:transparent}
+.li-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.li-body{flex:1;min-width:0}
+.li-title{font-size:13px;font-weight:500;color:#1A535C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-sub{font-size:11px;color:var(--text-m);margin-top:2px}
+.li-right{text-align:right;flex-shrink:0}
+.li-badge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+
+/* ───── BADGES ───── */
+.badge-teal{background:rgba(26,83,92,0.1);color:#1A535C;border:1px solid rgba(26,83,92,0.2)}
+.badge-blue{background:rgba(24,95,165,0.1);color:#185FA5;border:1px solid rgba(24,95,165,0.2)}
+.badge-amber{background:rgba(212,130,10,0.12);color:#d4820a;border:1px solid rgba(212,130,10,0.25)}
+.badge-green{background:rgba(26,140,92,0.1);color:#1A8C5C;border:1px solid rgba(26,140,92,0.2)}
+.badge-rose{background:rgba(192,57,43,0.1);color:#C0392B;border:1px solid rgba(192,57,43,0.2)}
+.badge-gray{background:rgba(26,83,92,0.06);color:var(--text-s);border:1px solid rgba(26,83,92,0.12)}
+
+/* ───── AVATAR ───── */
+.avatar{border-radius:50%;background:linear-gradient(135deg,#1A535C,#0f3239);display:flex;align-items:center;justify-content:center;font-weight:600;color:#F7FFF7;flex-shrink:0}
+.av-sm{width:32px;height:32px;font-size:12px}
+.av-md{width:40px;height:40px;font-size:15px}
+.av-lg{width:52px;height:52px;font-size:19px}
+
+/* ───── BUTTONS ───── */
+.btn{padding:9px 18px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;border:none;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,#1A535C,#0f3239);color:#fff;box-shadow:0 0 20px var(--teal-glow-soft)}
+.btn-primary:hover{box-shadow:0 0 30px var(--teal-glow);transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid rgba(26,83,92,0.2);color:#1A535C}
+.btn-outline:hover{background:rgba(26,83,92,0.06);border-color:#1A535C}
+.btn-ghost-sm{background:transparent;border:none;color:var(--text-s);font-size:12px;padding:6px 10px;border-radius:7px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.btn-ghost-sm:hover{background:rgba(26,83,92,0.07);color:#1A535C}
+.btn-danger{background:transparent;border:1px solid rgba(192,57,43,0.2);color:#C0392B}
+.btn-danger:hover{background:rgba(192,57,43,0.06)}
+.btn-success{background:linear-gradient(135deg,#1A8C5C,#14724a);color:#fff}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-xs{padding:5px 10px;font-size:11px;border-radius:7px}
+.btn-blue{background:linear-gradient(135deg,#185FA5,#134d87);color:#fff}
+
+/* ───── FORMS ───── */
+.form-group{margin-bottom:16px}
+.form-label{font-size:12px;font-weight:500;color:var(--text-s);margin-bottom:6px;display:block}
+.form-control{width:100%;padding:10px 14px;border:1px solid rgba(26,83,92,0.16);border-radius:10px;font-size:13px;color:#1A535C;background:#fff;outline:none;font-family:'Inter',sans-serif;transition:all .2s}
+.form-control::placeholder{color:rgba(26,83,92,0.35)}
+.form-control:focus{border-color:#1A535C;box-shadow:0 0 0 3px rgba(26,83,92,0.1)}
+select.form-control option{background:#fff;color:#1A535C}
+textarea.form-control{resize:vertical;min-height:90px}
+
+/* ───── TIMELINE ───── */
+.timeline{position:relative;padding-left:20px}
+.timeline::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,#1A535C,rgba(26,83,92,0.15))}
+.tl-item{position:relative;padding-left:20px;padding-bottom:22px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-24px;top:3px;width:10px;height:10px;border-radius:50%;background:#1A535C;border:2px solid #F7FFF7;box-shadow:0 0 0 2px #1A535C}
+.tl-date{font-size:11px;color:var(--text-m);margin-bottom:4px}
+.tl-title{font-size:13px;font-weight:500;color:#1A535C}
+.tl-desc{font-size:12px;color:var(--text-s);margin-top:3px;font-weight:300}
+
+/* ───── DRAG DROP ───── */
+.upload-zone{
+  border:2px dashed rgba(26,83,92,0.25);border-radius:14px;padding:36px 24px;
+  text-align:center;cursor:pointer;transition:all .25s;background:rgba(26,83,92,0.02);
+}
+.upload-zone:hover,.upload-zone.dragging{border-color:#1A535C;background:rgba(26,83,92,0.06)}
+.upload-icon{width:52px;height:52px;border-radius:14px;background:rgba(26,83,92,0.08);border:1px solid rgba(26,83,92,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.upload-icon i{font-size:24px;color:#1A535C}
+.upload-title{font-size:14px;font-weight:500;color:#1A535C;margin-bottom:6px}
+.upload-sub{font-size:12px;color:var(--text-m);line-height:1.6}
+
+/* ───── RECORD FILE CARD ───── */
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px}
+.file-card{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:14px;padding:16px;transition:all .25s;cursor:pointer}
+.file-card:hover{border-color:rgba(26,83,92,0.25);box-shadow:0 8px 24px rgba(26,83,92,0.1);transform:translateY(-2px)}
+.fc-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fc-type-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fc-info-title{font-size:13px;font-weight:500;color:#1A535C;margin-bottom:2px}
+.fc-info-date{font-size:11px;color:var(--text-m)}
+.fc-meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid rgba(26,83,92,0.07)}
+.fc-size{font-size:11px;color:var(--text-m)}
+
+/* ───── DOCTOR CARD ───── */
+.doctor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.doctor-card{
+  background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:18px;padding:22px;
+  transition:all .3s;cursor:pointer;position:relative;overflow:hidden;
+}
+.doctor-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#1A535C,#2a7a8a);opacity:0;transition:opacity .3s}
+.doctor-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(26,83,92,0.13);border-color:rgba(26,83,92,0.2)}
+.doctor-card:hover::after{opacity:1}
+.dc-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.dc-avail{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:500;padding:4px 10px;border-radius:20px}
+.dc-avail.yes{background:rgba(26,140,92,0.1);color:#1A8C5C;border:1px solid rgba(26,140,92,0.2)}
+.dc-avail.no{background:rgba(192,57,43,0.08);color:#C0392B;border:1px solid rgba(192,57,43,0.15)}
+.avail-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.dc-name{font-size:15px;font-weight:600;color:#1A535C;margin-bottom:3px}
+.dc-spec{font-size:12px;color:var(--text-s)}
+.dc-location{font-size:12px;color:var(--text-m);display:flex;align-items:center;gap:4px;margin-top:4px}
+.stars{display:flex;gap:2px;color:#f59e0b;font-size:12px}
+.dc-rating{font-size:12px;font-weight:500;color:#1A535C;margin-left:4px}
+.dc-meta{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid rgba(26,83,92,0.07)}
+.dc-fee{font-size:13px;font-weight:600;color:#1A535C}
+.dc-fee-label{font-size:11px;color:var(--text-m);font-weight:400}
+
+/* ───── APPT CARD ───── */
+.appt-card{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:14px;padding:18px;margin-bottom:10px;display:flex;align-items:center;gap:16px;transition:all .2s}
+.appt-card:hover{border-color:rgba(26,83,92,0.2);box-shadow:0 8px 24px rgba(26,83,92,0.08)}
+.appt-date-box{width:52px;text-align:center;background:rgba(26,83,92,0.07);border:1px solid rgba(26,83,92,0.12);border-radius:12px;padding:8px 4px;flex-shrink:0}
+.appt-day{font-size:20px;font-weight:700;color:#1A535C;line-height:1}
+.appt-mon{font-size:10px;color:var(--text-m);font-weight:500;text-transform:uppercase;margin-top:2px}
+.appt-body{flex:1;min-width:0}
+.appt-title{font-size:13px;font-weight:600;color:#1A535C}
+.appt-doctor{font-size:12px;color:var(--text-s);margin-top:2px}
+.appt-time{font-size:12px;color:var(--text-m);display:flex;align-items:center;gap:4px;margin-top:4px}
+.appt-actions{display:flex;gap:6px;flex-shrink:0}
+
+/* ───── PERMISSION CARD ───── */
+.perm-card{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:14px;padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.perm-card:hover{border-color:rgba(26,83,92,0.2);box-shadow:0 6px 20px rgba(26,83,92,0.08)}
+.perm-body{flex:1;min-width:0}
+.perm-name{font-size:13px;font-weight:600;color:#1A535C}
+.perm-level{font-size:12px;color:var(--text-s);margin-top:2px}
+.perm-expiry{font-size:11px;color:var(--text-m);margin-top:3px;display:flex;align-items:center;gap:4px}
+.perm-actions{display:flex;gap:6px}
+
+/* ───── PATIENT TABLE ───── */
+.patient-list{display:flex;flex-direction:column;gap:10px}
+.patient-row{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.patient-row:hover{border-color:rgba(26,83,92,0.2);box-shadow:0 6px 20px rgba(26,83,92,0.08)}
+.pat-info{flex:1;min-width:0}
+.pat-name{font-size:13px;font-weight:600;color:#1A535C}
+.pat-cnic{font-size:12px;color:var(--text-m);margin-top:2px}
+.pat-actions{display:flex;gap:6px}
+
+/* ───── REQUEST CARD ───── */
+.req-card{background:rgba(26,83,92,0.04);border:1px solid rgba(26,83,92,0.1);border-radius:12px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.req-card:hover{background:rgba(26,83,92,0.07)}
+.req-body{flex:1;min-width:0}
+.req-name{font-size:13px;font-weight:500;color:#1A535C}
+.req-meta{font-size:11px;color:var(--text-m);margin-top:2px}
+.req-actions{display:flex;gap:6px}
+
+/* ───── MINI CHART ───── */
+.mini-chart{height:64px;display:flex;align-items:flex-end;gap:4px}
+.bar{flex:1;background:rgba(26,83,92,0.15);border-radius:3px 3px 0 0;transition:height .6s cubic-bezier(0.34,1.56,0.64,1),background .2s}
+.bar:hover{background:#1A535C}
+
+/* ───── ACTIVITY ───── */
+.activity-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(26,83,92,0.06)}
+.activity-item:last-child{border-bottom:none}
+.act-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.act-body{flex:1}
+.act-text{font-size:12px;color:var(--text-s);line-height:1.5}
+.act-text strong{color:#1A535C;font-weight:500}
+.act-time{font-size:11px;color:var(--text-m);margin-top:2px}
+
+/* ───── FILTER BAR ───── */
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filter-chip{padding:7px 14px;border:1px solid rgba(26,83,92,0.15);border-radius:8px;font-size:12px;color:var(--text-s);cursor:pointer;background:transparent;font-family:'Inter',sans-serif;transition:all .2s}
+.filter-chip:hover{background:rgba(26,83,92,0.06);border-color:rgba(26,83,92,0.25);color:#1A535C}
+.filter-chip.active{background:rgba(26,83,92,0.1);border-color:#1A535C;color:#1A535C;font-weight:500}
+.search-input-wrap{position:relative;flex:1;max-width:280px}
+.search-input-wrap input{width:100%;padding:8px 12px 8px 34px;border:1px solid rgba(26,83,92,0.15);border-radius:9px;font-size:13px;color:#1A535C;background:#fff;outline:none;font-family:'Inter',sans-serif;transition:all .2s}
+.search-input-wrap input:focus{border-color:#1A535C;box-shadow:0 0 0 3px rgba(26,83,92,0.08)}
+.search-input-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:rgba(26,83,92,0.4)}
+
+/* ───── CALENDAR ───── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{padding:8px 4px;text-align:center;font-size:12px;border-radius:8px;cursor:pointer;transition:all .2s;color:var(--text-s)}
+.cal-day:hover{background:rgba(26,83,92,0.08);color:#1A535C}
+.cal-day.has-appt{background:rgba(26,83,92,0.1);color:#1A535C;font-weight:600;border:1px solid rgba(26,83,92,0.2)}
+.cal-day.today{background:#1A535C;color:#fff;font-weight:600}
+.cal-day.other-month{opacity:.35}
+.cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.cal-header span{text-align:center;font-size:11px;font-weight:500;color:var(--text-m);padding:4px}
+
+/* ───── ADMIN STAT ───── */
+.admin-stat{background:linear-gradient(135deg,#1A535C,#0f3239);border-radius:16px;padding:20px 22px;color:#F7FFF7;position:relative;overflow:hidden}
+.admin-stat::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(247,255,247,0.06)}
+.as-val{font-size:28px;font-weight:700;letter-spacing:-0.03em}
+.as-label{font-size:12px;color:rgba(247,255,247,0.65);margin-top:4px}
+.as-icon{position:absolute;top:18px;right:18px;width:38px;height:38px;background:rgba(247,255,247,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.as-icon i{font-size:19px;color:rgba(247,255,247,0.8)}
+
+/* ───── VERIFY CARD ───── */
+.verify-card{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:16px;padding:20px;margin-bottom:12px;display:flex;align-items:flex-start;gap:16px;transition:all .2s}
+.verify-card:hover{box-shadow:0 8px 24px rgba(26,83,92,0.1)}
+.vc-body{flex:1}
+.vc-name{font-size:14px;font-weight:600;color:#1A535C}
+.vc-spec{font-size:12px;color:var(--text-s);margin-top:2px}
+.vc-docs{font-size:12px;color:var(--text-m);margin-top:6px;display:flex;align-items:center;gap:5px}
+.vc-actions{display:flex;gap:8px;margin-top:12px}
+
+/* ───── LOG ───── */
+.log-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(26,83,92,0.06)}
+.log-item:last-child{border-bottom:none}
+.log-badge{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.log-body{flex:1}
+.log-action{font-size:13px;color:#1A535C;font-weight:500}
+.log-detail{font-size:12px;color:var(--text-s);margin-top:2px}
+.log-time{font-size:11px;color:var(--text-m);white-space:nowrap;flex-shrink:0}
+
+/* ───── COMPLAINT CARD ───── */
+.complaint-card{background:#fff;border:1px solid rgba(26,83,92,0.1);border-radius:14px;padding:18px;margin-bottom:10px;transition:all .2s}
+.complaint-card:hover{box-shadow:0 6px 20px rgba(26,83,92,0.08)}
+.cc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cc-user{display:flex;align-items:center;gap:10px}
+.cc-title{font-size:13px;font-weight:600;color:#1A535C}
+.cc-body{font-size:13px;color:var(--text-s);line-height:1.65;font-weight:300}
+.cc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid rgba(26,83,92,0.07)}
+
+/* ───── MOBILE OVERLAY ───── */
+.sidebar-overlay{position:fixed;inset:0;background:rgba(26,83,92,0.5);backdrop-filter:blur(4px);z-index:99;display:none}
+.sidebar-overlay.visible{display:block}
+
+/* ───── NOTIF PANEL ───── */
+.notif-panel{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid rgba(26,83,92,0.14);border-radius:14px;width:300px;box-shadow:0 20px 50px rgba(26,83,92,0.14);z-index:200;display:none;overflow:hidden;animation:dropIn .2s ease}
+.notif-panel.open{display:block}
+.notif-head{padding:14px 16px;border-bottom:1px solid rgba(26,83,92,0.08);display:flex;align-items:center;justify-content:space-between}
+.notif-head-title{font-size:13px;font-weight:600;color:#1A535C}
+.notif-item{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid rgba(26,83,92,0.05);transition:background .2s;cursor:pointer}
+.notif-item:hover{background:rgba(26,83,92,0.03)}
+.notif-item:last-child{border-bottom:none}
+.ni-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ni-text{font-size:12px;color:var(--text-s);line-height:1.5}
+.ni-text strong{color:#1A535C;font-weight:500}
+.ni-time{font-size:11px;color:var(--text-m);margin-top:2px}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:900px){
+  .two-col,.col-7-5,.three-col{grid-template-columns:1fr}
+  .topbar-menu-btn{display:flex}
+  .sidebar{position:fixed;z-index:100;left:0;top:0;height:100vh}
+  .sidebar:not(.mobile-open){transform:translateX(-100%)}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .content-area{padding:18px}
+}
+@media(max-width:600px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .doctor-grid{grid-template-columns:1fr}
+  .file-grid{grid-template-columns:1fr}
+  .appt-card{flex-wrap:wrap}
+}
+
+
+/* ═══════════════════════════════════════════
+   VIEW TRANSITION SYSTEM
+═══════════════════════════════════════════ */
+#landing-view {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+#landing-view.fade-out {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+}
+/* Hide the fixed landing navbar when in dashboard mode */
+body.in-dashboard #navbar {
+  display: none !important;
+}
+
+/* Dashboard auth-screen hides since we use the landing modal instead */
+#auth-screen { display: none !important; }
+
+/* App shell is hidden by default; landing-view controls visibility */
+#dashboard-view {
+  display: none;
+  height: 100vh;
+  overflow: hidden;
+}
+#dashboard-view.visible {
+  display: block;
+}
+
+/* Full-page transition overlay */
+#transition-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  background: linear-gradient(135deg, #1A535C 0%, #0f3239 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+#transition-overlay.active {
+  opacity: 1; pointer-events: all;
+}
+.tr-logo {
+  display: flex; align-items: center; gap: 10px;
+  animation: trPulse 1.4s ease-in-out infinite;
+}
+@keyframes trPulse { 0%,100%{opacity:.7;transform:scale(1)} 50%{opacity:1;transform:scale(1.04)} }
+.tr-logo-icon {
+  width: 44px; height: 44px;
+  background: rgba(247,255,247,0.15); border: 1px solid rgba(247,255,247,0.3);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+}
+.tr-logo-icon i { font-size: 22px; color: #F7FFF7; }
+.tr-logo-name { font-size: 22px; font-weight: 600; color: #F7FFF7; letter-spacing: -0.03em; }
+.tr-text { font-size: 13px; color: rgba(247,255,247,0.6); font-weight: 300; }
+.tr-dots { display: flex; gap: 6px; }
+.tr-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: rgba(247,255,247,0.4);
+  animation: trDot 1.2s ease-in-out infinite;
+}
+.tr-dot:nth-child(2) { animation-delay: 0.2s; }
+.tr-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes trDot { 0%,80%,100%{transform:scale(0.6);opacity:.4} 40%{transform:scale(1);opacity:1;background:#F7FFF7} }
+
+/* Make #app fill its wrapper */
+#app { height: 100%; }
+
+</style>
+</head>
+<body>
+
+<div id="landing-view">
+
+<nav id="navbar">
+  <a class="logo" href="#">
+    <div class="logo-icon"><i class="ti ti-heartbeat" aria-hidden="true"></i></div>
+    <div class="logo-name">Health<span>Sync</span></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="#features">Features</a>
+    <a class="nav-link" href="#how">How it works</a>
+    <a class="nav-link" href="#roles">Who it's for</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost" onclick="openLogin()">Sign in</button>
+    <button class="btn-nav-cta" onclick="openLogin()">Get started free</button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><i class="ti ti-shield-check" aria-hidden="true"></i>Pakistan's digital health record platform</div>
+      <h1 class="hero-title">Your health records,<br><span class="gradient-text">always in sync</span></h1>
+      <p class="hero-sub">One secure place for all your medical reports, prescriptions, and test results. Share with any doctor instantly — no more lost files or repeated tests.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="openLogin()"><i class="ti ti-user-plus" aria-hidden="true"></i>Create free account</button>
+        <button class="btn-hero-secondary" onclick="scrollTo('how')"><i class="ti ti-play" aria-hidden="true"></i>See how it works</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-val" data-count="3">3</div><div class="hstat-label">Role-based panels</div></div>
+        <div class="hstat"><div class="hstat-val">100%</div><div class="hstat-label">Free for patients</div></div>
+        <div class="hstat"><div class="hstat-val">PMDC</div><div class="hstat-label">Verified doctors</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="mockup-wrap">
+        <div class="mockup-glow"></div>
+        <div class="float-card fc-1">
+          <div class="fc-label">Records shared</div>
+          <div class="fc-val">12</div>
+          <div class="fc-sub"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>All secured & encrypted</div>
+        </div>
+        <div class="float-card fc-2">
+          <div class="fc-perm">
+            <div class="fc-perm-icon"><i class="ti ti-lock" aria-hidden="true"></i></div>
+            <div><div class="fc-perm-name">Dr. Sara Raza</div><div class="fc-perm-text">Access granted · expires 30 May</div></div>
+          </div>
+        </div>
+        <div class="main-card">
+          <div class="mc-header">
+            <div class="mc-title">Patient record wallet</div>
+            <div class="mc-badge"><div class="pulse-dot"></div>Secured</div>
+          </div>
+          <div class="patient-name">Ahmed Khan</div>
+          <div class="patient-meta">B+<div class="meta-dot"></div>CNIC verified<div class="meta-dot"></div>Islamabad</div>
+          <div class="rec-list">
+            <div class="rec-item">
+              <div class="rec-icon ri-teal"><i class="ti ti-test-pipe" aria-hidden="true"></i></div>
+              <div class="rec-info"><div class="rec-name">CBC blood test</div><div class="rec-date">12 May 2026</div></div>
+              <span class="rec-tag rt-lab">Lab report</span>
+            </div>
+            <div class="rec-item">
+              <div class="rec-icon ri-blue"><i class="ti ti-file-text" aria-hidden="true"></i></div>
+              <div class="rec-info"><div class="rec-name">Metformin 500mg</div><div class="rec-date">3 May 2026</div></div>
+              <span class="rec-tag rt-rx">Prescription</span>
+            </div>
+            <div class="rec-item">
+              <div class="rec-icon ri-amber"><i class="ti ti-scan" aria-hidden="true"></i></div>
+              <div class="rec-info"><div class="rec-name">Chest X-Ray</div><div class="rec-date">18 Apr 2026</div></div>
+              <span class="rec-tag rt-xray">Imaging</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-label">Built for Pakistan's healthcare system</div>
+    <div class="trust-items">
+      <div class="trust-item"><i class="ti ti-shield-check" aria-hidden="true"></i>PMDC verified doctors</div>
+      <div class="trust-item"><i class="ti ti-id-badge" aria-hidden="true"></i>CNIC-based identity</div>
+      <div class="trust-item"><i class="ti ti-lock" aria-hidden="true"></i>Patient-controlled access</div>
+      <div class="trust-item"><i class="ti ti-cloud" aria-hidden="true"></i>Encrypted file storage</div>
+      <div class="trust-item"><i class="ti ti-device-mobile" aria-hidden="true"></i>Works on any device</div>
+    </div>
+  </div>
+</div>
+
+<section class="section features-section" id="features">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow"><i class="ti ti-sparkles" aria-hidden="true"></i>Features</div>
+      <h2 class="section-title">Everything your health record needs</h2>
+      <p class="section-sub">Built around the real problems Pakistani patients face every day — lost files, repeated tests, and fragmented care across hospitals.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon-wrap"><i class="ti ti-wallet" aria-hidden="true"></i></div>
+        <div class="feat-title">Digital record wallet</div>
+        <div class="feat-desc">All your reports, prescriptions, X-rays, and lab results in one secure place. Upload from your phone in seconds, access from anywhere.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon-wrap"><i class="ti ti-share" aria-hidden="true"></i></div>
+        <div class="feat-title">Permission-based sharing</div>
+        <div class="feat-desc">You decide which doctor sees what. Grant and revoke access any time with a single tap. Full control, always.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon-wrap"><i class="ti ti-search" aria-hidden="true"></i></div>
+        <div class="feat-title">Find verified doctors</div>
+        <div class="feat-desc">Search by specialty and location. Every doctor is PMDC-verified before listing. See fees, ratings, and availability upfront.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-4">
+        <div class="feat-icon-wrap"><i class="ti ti-calendar-check" aria-hidden="true"></i></div>
+        <div class="feat-title">Book appointments</div>
+        <div class="feat-desc">Book directly from a doctor's profile. Confirmations and reminders sent automatically. No phone calls needed.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-5">
+        <div class="feat-icon-wrap"><i class="ti ti-timeline" aria-hidden="true"></i></div>
+        <div class="feat-title">Medical history timeline</div>
+        <div class="feat-desc">Every visit, test, and prescription in chronological order. Your complete health story, always accessible and never lost.</div>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon-wrap"><i class="ti ti-upload" aria-hidden="true"></i></div>
+        <div class="feat-title">Doctor uploads too</div>
+        <div class="feat-desc">After a visit, the doctor uploads the prescription directly into your wallet. No paperwork, no manual entry needed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section how-section" id="how">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow"><i class="ti ti-route" aria-hidden="true"></i>How it works</div>
+      <h2 class="section-title">Simple for patients, powerful for doctors</h2>
+      <p class="section-sub">From signup to sharing records with a specialist — the whole flow takes under 5 minutes.</p>
+    </div>
+    <div class="how-grid reveal">
+      <div class="how-connector"></div>
+      <div class="how-connector-fill" id="howConnectorFill"></div>
+      <div class="how-step">
+        <div class="step-circle"><i class="ti ti-user-plus" aria-hidden="true"></i><div class="step-num-badge">1</div></div>
+        <div class="step-title">Create account</div>
+        <div class="step-desc">Sign up with your phone number and CNIC. Verify via OTP. Secure, instant, and free.</div>
+        <span class="step-role-badge srb-patient">Patient</span>
+      </div>
+      <div class="how-step">
+        <div class="step-circle"><i class="ti ti-upload" aria-hidden="true"></i><div class="step-num-badge">2</div></div>
+        <div class="step-title">Upload records</div>
+        <div class="step-desc">Upload PDFs, images of reports, prescriptions, or X-rays. Stored securely in your wallet.</div>
+        <span class="step-role-badge srb-patient">Patient</span>
+      </div>
+      <div class="how-step">
+        <div class="step-circle"><i class="ti ti-search" aria-hidden="true"></i><div class="step-num-badge">3</div></div>
+        <div class="step-title">Find & book</div>
+        <div class="step-desc">Search by specialty and city. View profiles, fees, availability. Book an appointment instantly.</div>
+        <span class="step-role-badge srb-patient">Patient</span>
+      </div>
+      <div class="how-step">
+        <div class="step-circle"><i class="ti ti-lock-open" aria-hidden="true"></i><div class="step-num-badge">4</div></div>
+        <div class="step-title">Grant access</div>
+        <div class="step-desc">Share your records with the doctor before your visit. They see your full history. Revoke anytime.</div>
+        <span class="step-role-badge srb-doctor">Doctor</span>
+      </div>
+      <div class="how-step">
+        <div class="step-circle"><i class="ti ti-file-plus" aria-hidden="true"></i><div class="step-num-badge">5</div></div>
+        <div class="step-title">Doctor uploads</div>
+        <div class="step-desc">After the visit, the doctor adds the prescription directly to your account. Permanently saved.</div>
+        <span class="step-role-badge srb-doctor">Doctor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section roles-section" id="roles">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow"><i class="ti ti-users" aria-hidden="true"></i>Who it's for</div>
+      <h2 class="section-title">Three roles, one platform</h2>
+      <p class="section-sub">HealthSync serves patients, doctors, and administrators — each with a dedicated panel and precise permissions.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card rc-patient reveal reveal-delay-1">
+        <div class="role-icon-wrap riw-patient"><i class="ti ti-user" aria-hidden="true"></i></div>
+        <div class="role-name">Patient</div>
+        <div class="can-list">
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Upload and manage health records</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Find and book verified doctors</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Share records with permission control</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>View full medical history timeline</div>
+        </div>
+        <div class="cannot-divider"></div>
+        <div class="cannot-label">Cannot access</div>
+        <div class="cant-item"><i class="ti ti-lock" aria-hidden="true"></i>Other patients' data</div>
+        <div class="cant-item"><i class="ti ti-lock" aria-hidden="true"></i>Admin or doctor tools</div>
+        <button class="role-cta" onclick="signUpAs('patient')">Sign up as patient <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="role-card rc-doctor reveal reveal-delay-2">
+        <div class="role-icon-wrap riw-doctor"><i class="ti ti-stethoscope" aria-hidden="true"></i></div>
+        <div class="role-name">Doctor</div>
+        <div class="can-list">
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>View patient records with permission</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Upload prescriptions and reports</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Manage appointments and schedule</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Review patient history before visit</div>
+        </div>
+        <div class="cannot-divider"></div>
+        <div class="cannot-label">Cannot access</div>
+        <div class="cant-item"><i class="ti ti-lock" aria-hidden="true"></i>Records without permission</div>
+        <div class="cant-item"><i class="ti ti-lock" aria-hidden="true"></i>Platform management tools</div>
+        <button class="role-cta" onclick="signUpAs('doctor')">Register as doctor <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="role-card rc-admin reveal reveal-delay-3">
+        <div class="role-icon-wrap riw-admin"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+        <div class="role-name">Admin</div>
+        <div class="can-list">
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Verify doctor PMDC registration</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Remove fake accounts and listings</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Handle complaints and disputes</div>
+          <div class="can-item"><div class="ci-icon ci-check"><i class="ti ti-check" aria-hidden="true"></i></div>Monitor full platform activity</div>
+        </div>
+        <div class="cannot-divider"></div>
+        <div class="cannot-label">Cannot access</div>
+        <div class="cant-item"><i class="ti ti-lock" aria-hidden="true"></i>Patient health records</div>
+        <div class="cant-item"><i class="ti ti-lock" aria-hidden="true"></i>Doctor-patient appointment details</div>
+        <button class="role-cta" onclick="signUpAs('admin')">Admin login <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow"><i class="ti ti-mail" aria-hidden="true"></i>Contact</div>
+      <h2 class="section-title">Get in touch</h2>
+      <p class="section-sub">Whether you're a clinic wanting to onboard, a developer wanting to collaborate, or just curious — we'd love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form-wrap reveal">
+        <div class="form-row-2">
+          <div class="form-row"><label class="form-label">First name</label><input class="form-input" type="text" placeholder="Ahmed"></div>
+          <div class="form-row"><label class="form-label">Last name</label><input class="form-input" type="text" placeholder="Khan"></div>
+        </div>
+        <div class="form-row"><label class="form-label">Phone number</label><input class="form-input" type="tel" placeholder="+92 3XX XXXXXXX"></div>
+        <div class="form-row"><label class="form-label">I am a</label>
+          <select class="form-input">
+            <option>Patient looking to sign up</option>
+            <option>Doctor / clinic wanting to list</option>
+            <option>Hospital interested in partnership</option>
+            <option>Investor or partner</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row"><label class="form-label">Message</label><textarea class="form-input" placeholder="Tell us how we can help..."></textarea></div>
+        <button class="btn-submit"><i class="ti ti-send" aria-hidden="true"></i>Send message</button>
+      </div>
+      <div class="contact-right reveal reveal-delay-2">
+        <div class="ci-card">
+          <div class="ci-head"><div class="ci-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div class="ci-title">Based in Islamabad</div></div>
+          <div class="ci-body">Currently serving Islamabad and Lahore — expanding to more cities soon.</div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-head"><div class="ci-icon"><i class="ti ti-stethoscope" aria-hidden="true"></i></div><div class="ci-title">For doctors and clinics</div></div>
+          <div class="ci-body">List your practice on HealthSync and let patients find and book you. Verification is free and takes 24–48 hours.</div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-head"><div class="ci-icon"><i class="ti ti-building-hospital" aria-hidden="true"></i></div><div class="ci-title">For hospitals</div></div>
+          <div class="ci-body">Interested in integrating HealthSync into your hospital's workflow? Contact us for a partnership conversation.</div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-head"><div class="ci-icon"><i class="ti ti-mail" aria-hidden="true"></i></div><div class="ci-title">Email us directly</div></div>
+          <div class="ci-body">hello@healthsync.pk — we respond within 24 hours on working days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-icon"><i class="ti ti-heartbeat" aria-hidden="true"></i></div>
+      <div class="footer-brand-name">HealthSync</div>
+    </div>
+    <div class="footer-links">
+      <span class="footer-link" onclick="openPrivacyModal()">Privacy policy</span>
+      <span class="footer-link">Terms of use</span>
+      <span class="footer-link">For doctors</span>
+      <span class="footer-link">Contact</span>
+    </div>
+    <div class="footer-copy">© 2026 HealthSync · Islamabad, Pakistan</div>
+  </div>
+</footer>
+
+<!-- PRIVACY POLICY MODAL -->
+<div id="privacyModal" onclick="if(event.target===this)closePrivacyModal()" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(10,30,35,0.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px">
+  <div style="background:#F7FFF7;border:1px solid rgba(26,83,92,0.18);border-radius:20px;width:100%;max-width:680px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 40px 80px rgba(26,83,92,0.25);animation:ppFadeIn .25s ease">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 28px;border-bottom:1px solid rgba(26,83,92,0.1);flex-shrink:0">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:34px;height:34px;background:linear-gradient(135deg,#1A535C,#2a7a8a);border-radius:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(26,83,92,0.3)">
+          <i class="ti ti-shield-lock" style="font-size:16px;color:#fff"></i>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:600;color:#1A535C;letter-spacing:-0.02em">Privacy Policy</div>
+          <div style="font-size:11px;color:rgba(26,83,92,0.45);margin-top:1px">Last updated: January 2026</div>
+        </div>
+      </div>
+      <button onclick="closePrivacyModal()" style="width:32px;height:32px;border:1px solid rgba(26,83,92,0.15);border-radius:8px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#1A535C;transition:all .2s" onmouseover="this.style.background='rgba(26,83,92,0.08)'" onmouseout="this.style.background='transparent'">
+        <i class="ti ti-x" style="font-size:15px"></i>
+      </button>
+    </div>
+    <!-- Scrollable body -->
+    <div style="overflow-y:auto;padding:28px;display:flex;flex-direction:column;gap:18px">
+
+      <p style="font-size:14px;color:#1A535C;line-height:1.85">At HealthSync, we value the privacy and security of our users' medical information. All patient records, prescriptions, reports, and appointment details stored on the platform are kept confidential and protected through secure systems and encrypted technologies. Patients have full control over their medical records and can choose which doctor can access or upload information to their portal. HealthSync does not sell, rent, or publicly share any personal or medical data with third parties.</p>
+
+      <div style="border-top:1px solid rgba(26,83,92,0.08)"></div>
+
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <i class="ti ti-database" style="font-size:14px;color:#1A535C"></i>
+          <span style="font-size:13px;font-weight:600;color:#1A535C">Information We Collect</span>
+        </div>
+        <p style="font-size:14px;color:rgba(26,83,92,0.75);line-height:1.85">The platform may collect basic personal information such as name, email, phone number, date of birth, medical records, appointment history, device information, and login activity to improve user experience and provide healthcare-related services efficiently. Doctors using HealthSync are only allowed to access records authorized by the patient.</p>
+      </div>
+
+      <div style="border-top:1px solid rgba(26,83,92,0.08)"></div>
+
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <i class="ti ti-cookie" style="font-size:14px;color:#1A535C"></i>
+          <span style="font-size:13px;font-weight:600;color:#1A535C">Cookies &amp; Tracking</span>
+        </div>
+        <p style="font-size:14px;color:rgba(26,83,92,0.75);line-height:1.85">HealthSync may use cookies and tracking technologies to maintain secure login sessions, improve platform functionality, and analyze system performance. We may also send appointment reminders, notifications, or important updates through email or SMS.</p>
+      </div>
+
+      <div style="border-top:1px solid rgba(26,83,92,0.08)"></div>
+
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <i class="ti ti-chart-dots" style="font-size:14px;color:#1A535C"></i>
+          <span style="font-size:13px;font-weight:600;color:#1A535C">Research &amp; Aggregated Data</span>
+        </div>
+        <p style="font-size:14px;color:rgba(26,83,92,0.75);line-height:1.85">HealthSync may use de-identified and aggregated information for improving healthcare systems, enhancing platform functionality, and supporting research initiatives conducted by authorized and approved healthcare or academic institutions in accordance with applicable laws and regulations. No personally identifiable information is disclosed in such cases without proper consent or legal authorization.</p>
+      </div>
+
+      <div style="border-top:1px solid rgba(26,83,92,0.08)"></div>
+
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <i class="ti ti-lock" style="font-size:14px;color:#1A535C"></i>
+          <span style="font-size:13px;font-weight:600;color:#1A535C">Security &amp; Responsibility</span>
+        </div>
+        <p style="font-size:14px;color:rgba(26,83,92,0.75);line-height:1.85">While we implement industry-standard security measures to protect user information, users are also responsible for maintaining the confidentiality of their account credentials. HealthSync acts as a digital healthcare management platform and does not replace professional medical advice, diagnosis, or treatment.</p>
+      </div>
+
+      <div style="border-top:1px solid rgba(26,83,92,0.08)"></div>
+
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <i class="ti ti-writing" style="font-size:14px;color:#1A535C"></i>
+          <span style="font-size:13px;font-weight:600;color:#1A535C">Your Agreement &amp; Policy Updates</span>
+        </div>
+        <p style="font-size:14px;color:rgba(26,83,92,0.75);line-height:1.85">By using HealthSync, users agree to the collection and secure handling of their information in accordance with this Privacy Policy. HealthSync reserves the right to update or modify this policy at any time to improve transparency, security, and compliance with applicable regulations.</p>
+      </div>
+
+    </div>
+    <!-- Footer -->
+    <div style="padding:16px 28px;border-top:1px solid rgba(26,83,92,0.1);flex-shrink:0;display:flex;justify-content:flex-end">
+      <button onclick="closePrivacyModal()" style="padding:9px 22px;border:none;border-radius:9px;background:linear-gradient(135deg,#1A535C,#2a7a8a);color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;box-shadow:0 0 20px rgba(26,83,92,0.3);transition:all .2s" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">Got it</button>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes ppFadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<script>
+function openPrivacyModal(){
+  var m=document.getElementById('privacyModal');
+  m.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closePrivacyModal(){
+  var m=document.getElementById('privacyModal');
+  m.style.display='none';
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePrivacyModal();});
+</script>
+
+<div class="modal-overlay" id="loginModal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeLogin()" aria-label="Close"><i class="ti ti-x"></i></button>
+    <div class="modal-logo">
+      <div class="modal-logo-icon"><i class="ti ti-heartbeat" aria-hidden="true"></i></div>
+      <div class="modal-logo-name">HealthSync</div>
+    </div>
+    <div class="modal-title">Sign in to your account</div>
+    <div class="modal-sub">Select your role to continue</div>
+    <div class="role-select-grid">
+      <div class="role-opt sel" id="ro-patient" onclick="selRole('patient')"><i class="ti ti-user" aria-hidden="true"></i><span>Patient</span></div>
+      <div class="role-opt" id="ro-doctor" onclick="selRole('doctor')"><i class="ti ti-stethoscope" aria-hidden="true"></i><span>Doctor</span></div>
+      <div class="role-opt" id="ro-admin" onclick="selRole('admin')"><i class="ti ti-shield-check" aria-hidden="true"></i><span>Admin</span></div>
+    </div>
+    <input class="modal-input" type="tel" placeholder="Phone number (+92 3XX XXXXXXX)">
+    <input class="modal-input" type="password" placeholder="Password">
+    <button class="btn-modal-submit" onclick="handleModalSignIn()">Sign in &rarr;</button>
+    <div class="modal-footer-text">Don't have an account? <a onclick="closeLogin()">Sign up free →</a></div>
+  </div>
+</div>
+
+
+
+</div><!-- /#landing-view -->
+
+<!-- ═══════════════════════════════════════════
+     TRANSITION OVERLAY
+═══════════════════════════════════════════ -->
+<div id="transition-overlay">
+  <div class="tr-logo">
+    <div class="tr-logo-icon"><i class="ti ti-heartbeat"></i></div>
+    <span class="tr-logo-name">HealthSync</span>
+  </div>
+  <div class="tr-text" id="tr-role-text">Loading your dashboard…</div>
+  <div class="tr-dots">
+    <div class="tr-dot"></div><div class="tr-dot"></div><div class="tr-dot"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     DASHBOARD VIEW WRAPPER
+═══════════════════════════════════════════ -->
+<div id="dashboard-view">
+<!-- ═══════════════════════════════════════════
+     AUTH SCREEN
+═══════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><i class="ti ti-heartbeat"></i></div>
+      <span style="font-size:18px;font-weight:600;color:#1A535C;letter-spacing:-0.03em">Health<span style="color:#2a7a8a">Sync</span></span>
+    </div>
+    <div class="auth-title" id="auth-mode-title">Welcome back</div>
+    <div class="auth-sub" id="auth-mode-sub">Sign in to access your dashboard</div>
+
+    <div class="role-grid">
+      <div class="role-btn active" onclick="selectRole('patient',this)">
+        <i class="ti ti-user-heart"></i><span>Patient</span>
+      </div>
+      <div class="role-btn" onclick="selectRole('doctor',this)">
+        <i class="ti ti-stethoscope"></i><span>Doctor</span>
+      </div>
+      <div class="role-btn" onclick="selectRole('admin',this)">
+        <i class="ti ti-shield-check"></i><span>Admin</span>
+      </div>
+    </div>
+
+    <div id="signup-fields" style="display:none">
+      <input class="auth-input" type="text" placeholder="Full name" id="signup-name">
+    </div>
+    <input class="auth-input" type="email" placeholder="Email address" value="demo@healthsync.pk">
+    <input class="auth-input" type="password" placeholder="Password" value="••••••••">
+    <div id="forgot-link" style="text-align:right;margin:-4px 0 10px;font-size:12px"><a style="color:var(--text-s);cursor:pointer">Forgot password?</a></div>
+
+    <button class="btn-auth" onclick="enterDashboard()"><i class="ti ti-login" style="font-size:15px"></i> <span id="auth-btn-label">Sign In</span></button>
+
+    <div class="auth-toggle">
+      <span id="auth-toggle-text">Don't have an account?</span>
+      <a id="auth-toggle-link" onclick="toggleAuthMode()"> Sign up</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon"><i class="ti ti-heartbeat"></i></div>
+      <span class="sb-logo-name">HealthSync</span>
+    </div>
+
+    <div class="sb-role-badge">
+      <i class="ti ti-user-heart" id="sb-role-icon"></i>
+      <span class="sb-role-text" id="sb-role-text">Patient</span>
+    </div>
+
+    <nav class="sb-nav" id="sidebar-nav">
+      <!-- Injected dynamically -->
+    </nav>
+
+    <div class="sb-divider"></div>
+    <div class="sb-user" id="sb-user-area">
+      <div class="avatar av-sm sb-avatar" id="sb-avatar">AZ</div>
+      <div class="sb-user-info">
+        <div class="sb-user-name" id="sb-name">Ayesha Zaidi</div>
+        <div class="sb-user-role" id="sb-user-role">Patient</div>
+      </div>
+      <i class="ti ti-logout sb-user-logout" onclick="logout()" title="Sign out"></i>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-area">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="topbar-menu-btn" onclick="toggleSidebar()"><i class="ti ti-menu-2"></i></button>
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <div class="topbar-search">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Search records, doctors, appointments…" id="global-search">
+      </div>
+      <div class="topbar-right">
+        <div class="tb-btn" style="position:relative" onclick="toggleNotif(this)">
+          <i class="ti ti-bell"></i>
+          <span class="notif-badge"></span>
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-head">
+              <span class="notif-head-title">Notifications</span>
+              <span style="font-size:11px;color:var(--text-s);cursor:pointer">Mark all read</span>
+            </div>
+            <div class="notif-item">
+              <div class="ni-icon" style="background:rgba(26,83,92,0.1)"><i class="ti ti-calendar-check" style="font-size:15px;color:#1A535C"></i></div>
+              <div><div class="ni-text"><strong>Appointment confirmed</strong> with Dr. Sara Raza for 28 May</div><div class="ni-time">2 hrs ago</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="ni-icon" style="background:rgba(26,140,92,0.1)"><i class="ti ti-file-check" style="font-size:15px;color:#1A8C5C"></i></div>
+              <div><div class="ni-text">Lab report <strong>Blood Panel</strong> uploaded successfully</div><div class="ni-time">Yesterday</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="ni-icon" style="background:rgba(212,130,10,0.1)"><i class="ti ti-shield" style="font-size:15px;color:#d4820a"></i></div>
+              <div><div class="ni-text"><strong>Dr. Adeel Khan</strong> requested access to your records</div><div class="ni-time">2 days ago</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tb-profile" id="profile-dropdown" onclick="toggleProfile(this)">
+          <div class="tb-avatar" id="tb-avatar">AZ</div>
+          <span class="tb-name" id="tb-name">Ayesha Z.</span>
+          <i class="ti ti-chevron-down" style="font-size:13px;color:var(--text-s)"></i>
+          <div class="tb-dropdown">
+            <div class="dd-item"><i class="ti ti-user"></i> Profile</div>
+            <div class="dd-item"><i class="ti ti-settings"></i> Settings</div>
+            <div class="dd-sep"></div>
+            <div class="dd-item danger" onclick="logout()"><i class="ti ti-logout"></i> Sign out</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT PANELS -->
+    <div class="content-area" id="content-area">
+
+      <!-- ╔══════════════════════════════════════╗
+           ║       PATIENT PANELS                 ║
+           ╚══════════════════════════════════════╝ -->
+
+      <!-- PATIENT DASHBOARD -->
+      <div class="panel" id="panel-patient-dashboard">
+        <div class="page-header">
+          <div class="page-title">Good morning, Ayesha 👋</div>
+          <div class="page-sub">Here's your health overview for today</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card" style="--stat-color:#1A535C;--stat-bg:rgba(26,83,92,0.08);--stat-border:rgba(26,83,92,0.15);--stat-ic:#1A535C">
+            <div class="stat-icon"><i class="ti ti-files"></i></div>
+            <div class="stat-body">
+              <div class="stat-val">18</div>
+              <div class="stat-label">Records Uploaded</div>
+              <div class="stat-delta delta-up"><i class="ti ti-trending-up" style="font-size:12px"></i> 3 this month</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--stat-color:#185FA5;--stat-bg:rgba(24,95,165,0.08);--stat-border:rgba(24,95,165,0.15);--stat-ic:#185FA5">
+            <div class="stat-icon"><i class="ti ti-calendar-event"></i></div>
+            <div class="stat-body">
+              <div class="stat-val">3</div>
+              <div class="stat-label">Upcoming Appointments</div>
+              <div class="stat-delta" style="color:#185FA5"><i class="ti ti-calendar" style="font-size:12px"></i> Next: 28 May</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--stat-color:#d4820a;--stat-bg:rgba(212,130,10,0.08);--stat-border:rgba(212,130,10,0.15);--stat-ic:#d4820a">
+            <div class="stat-icon"><i class="ti ti-shield-check"></i></div>
+            <div class="stat-body">
+              <div class="stat-val">2</div>
+              <div class="stat-label">Active Permissions</div>
+              <div class="stat-delta" style="color:#d4820a"><i class="ti ti-lock-open" style="font-size:12px"></i> 2 doctors</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--stat-color:#1A8C5C;--stat-bg:rgba(26,140,92,0.08);--stat-border:rgba(26,140,92,0.15);--stat-ic:#1A8C5C">
+            <div class="stat-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+            <div class="stat-body">
+              <div class="stat-val">Good</div>
+              <div class="stat-label">Health Status</div>
+              <div class="stat-delta delta-up"><i class="ti ti-check" style="font-size:12px"></i> All clear</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-7-5">
+          <div>
+            <!-- Recent Uploads -->
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-head">
+                <div class="sec-title">Recent Uploads</div>
+                <span class="sec-link" onclick="showPanel('patient-records')">View all <i class="ti ti-arrow-right" style="font-size:12px"></i></span>
+              </div>
+              <div class="list-item">
+                <div class="li-icon" style="background:rgba(26,83,92,0.1)"><i class="ti ti-test-pipe" style="font-size:17px;color:#1A535C"></i></div>
+                <div class="li-body"><div class="li-title">Blood Panel CBC</div><div class="li-sub">Lab Result · Uploaded 20 May 2026</div></div>
+                <div class="li-right"><span class="li-badge badge-teal">Lab</span></div>
+              </div>
+              <div class="list-item">
+                <div class="li-icon" style="background:rgba(24,95,165,0.1)"><i class="ti ti-pill" style="font-size:17px;color:#185FA5"></i></div>
+                <div class="li-body"><div class="li-title">Amoxicillin 500mg Rx</div><div class="li-sub">Prescription · Uploaded 15 May 2026</div></div>
+                <div class="li-right"><span class="li-badge badge-blue">Rx</span></div>
+              </div>
+              <div class="list-item">
+                <div class="li-icon" style="background:rgba(212,130,10,0.1)"><i class="ti ti-bone" style="font-size:17px;color:#d4820a"></i></div>
+                <div class="li-body"><div class="li-title">Chest X-Ray</div><div class="li-sub">Radiology · Uploaded 10 May 2026</div></div>
+                <div class="li-right"><span class="li-badge badge-amber">X-Ray</span></div>
+              </div>
+              <div class="list-item">
+                <div class="li-icon" style="background:rgba(26,140,92,0.1)"><i class="ti ti-heartbeat" style="font-size:17px;color:#1A8C5C"></i></div>
+                <div class="li-body"><div class="li-title">ECG Report</div><div class="li-sub">Cardiology · Uploaded 5 May 2026</div></div>
+                <div class="li-right"><span class="li-badge badge-green">ECG</span></div>
+              </div>
+            </div>
+
+            <!-- Upcoming Appointments -->
+            <div class="card">
+              <div class="sec-head">
+                <div class="sec-title">Upcoming Appointments</div>
+                <span class="sec-link" onclick="showPanel('patient-appointments')">View all <i class="ti ti-arrow-right" style="font-size:12px"></i></span>
+              </div>
+              <div class="appt-card" style="border:none;padding:12px 0;margin-bottom:0">
+                <div class="appt-date-box"><div class="appt-day">28</div><div class="appt-mon">May</div></div>
+                <div class="appt-body">
+                  <div class="appt-title">Cardiology Consultation</div>
+                  <div class="appt-doctor">Dr. Sara Raza · Cardiologist</div>
+                  <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 10:00 AM · F-10 Islamabad</div>
+                </div>
+                <span class="li-badge badge-green" style="font-size:11px;padding:4px 10px">Confirmed</span>
+              </div>
+              <div style="height:1px;background:rgba(26,83,92,0.07);margin:8px 0"></div>
+              <div class="appt-card" style="border:none;padding:12px 0;margin-bottom:0">
+                <div class="appt-date-box"><div class="appt-day">03</div><div class="appt-mon">Jun</div></div>
+                <div class="appt-body">
+                  <div class="appt-title">General Checkup</div>
+                  <div class="appt-doctor">Dr. Adeel Khan · GP</div>
+                  <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 2:30 PM · Blue Area</div>
+                </div>
+                <span class="li-badge badge-amber" style="font-size:11px;padding:4px 10px">Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <!-- Medical Timeline -->
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-head">
+                <div class="sec-title">Medical Timeline</div>
+              </div>
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-date">20 May 2026</div>
+                  <div class="tl-title">Blood Test — CBC</div>
+                  <div class="tl-desc">Haemoglobin normal. WBC slightly elevated.</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-date">08 May 2026</div>
+                  <div class="tl-title">Dr. Sara Raza Consultation</div>
+                  <div class="tl-desc">Follow-up for cardiac arrhythmia. Stable.</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-date">22 Apr 2026</div>
+                  <div class="tl-title">Chest X-Ray</div>
+                  <div class="tl-desc">No consolidation or pleural effusion.</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-date">10 Apr 2026</div>
+                  <div class="tl-title">Prescribed Amoxicillin</div>
+                  <div class="tl-desc">7-day course for respiratory infection.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+              <div class="sec-title" style="margin-bottom:12px">Recent Activity</div>
+              <div class="activity-item">
+                <div class="act-icon" style="background:rgba(26,140,92,0.1)"><i class="ti ti-lock-open-off" style="font-size:13px;color:#1A8C5C"></i></div>
+                <div class="act-body"><div class="act-text">You granted <strong>Dr. Sara Raza</strong> access to your records</div><div class="act-time">2 hrs ago</div></div>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon" style="background:rgba(26,83,92,0.1)"><i class="ti ti-upload" style="font-size:13px;color:#1A535C"></i></div>
+                <div class="act-body"><div class="act-text">Uploaded <strong>Blood Panel CBC</strong> report</div><div class="act-time">Yesterday, 4:22 PM</div></div>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon" style="background:rgba(24,95,165,0.1)"><i class="ti ti-calendar-plus" style="font-size:13px;color:#185FA5"></i></div>
+                <div class="act-body"><div class="act-text">Booked appointment with <strong>Dr. Sara Raza</strong></div><div class="act-time">3 days ago</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENT RECORDS -->
+      <div class="panel" id="panel-patient-records">
+        <div class="page-header">
+          <div class="page-title">My Records</div>
+          <div class="page-sub">Upload and manage your health documents</div>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="upload-zone" ondragover="event.preventDefault();this.classList.add('dragging')" ondragleave="this.classList.remove('dragging')">
+            <div class="upload-icon"><i class="ti ti-cloud-upload"></i></div>
+            <div class="upload-title">Drag & drop your files here</div>
+            <div class="upload-sub">Supports PDF, PNG, JPG, DICOM · Max 25 MB per file<br>Or <strong style="color:#1A535C;cursor:pointer">browse from device</strong></div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+              <button class="btn btn-outline btn-sm"><i class="ti ti-test-pipe"></i> Lab Result</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-pill"></i> Prescription</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-bone"></i> Radiology</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-report-medical"></i> Report</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-bar">
+          <div class="search-input-wrap"><i class="ti ti-search"></i><input type="text" placeholder="Search records…"></div>
+          <button class="filter-chip active">All</button>
+          <button class="filter-chip">Lab Results</button>
+          <button class="filter-chip">Prescriptions</button>
+          <button class="filter-chip">Radiology</button>
+          <button class="filter-chip">Reports</button>
+        </div>
+
+        <!-- Files Grid -->
+        <div class="file-grid">
+          <div class="file-card">
+            <div class="fc-head">
+              <div class="fc-type-icon" style="background:rgba(26,83,92,0.1)"><i class="ti ti-test-pipe" style="font-size:19px;color:#1A535C"></i></div>
+              <div><div class="fc-info-title">Blood Panel CBC</div><div class="fc-info-date">20 May 2026</div></div>
+            </div>
+            <div class="fc-meta"><span class="li-badge badge-teal">Lab Result</span><span class="fc-size">1.2 MB · PDF</span></div>
+          </div>
+          <div class="file-card">
+            <div class="fc-head">
+              <div class="fc-type-icon" style="background:rgba(24,95,165,0.1)"><i class="ti ti-pill" style="font-size:19px;color:#185FA5"></i></div>
+              <div><div class="fc-info-title">Amoxicillin 500mg</div><div class="fc-info-date">15 May 2026</div></div>
+            </div>
+            <div class="fc-meta"><span class="li-badge badge-blue">Prescription</span><span class="fc-size">0.4 MB · PDF</span></div>
+          </div>
+          <div class="file-card">
+            <div class="fc-head">
+              <div class="fc-type-icon" style="background:rgba(212,130,10,0.1)"><i class="ti ti-bone" style="font-size:19px;color:#d4820a"></i></div>
+              <div><div class="fc-info-title">Chest X-Ray</div><div class="fc-info-date">10 May 2026</div></div>
+            </div>
+            <div class="fc-meta"><span class="li-badge badge-amber">Radiology</span><span class="fc-size">4.8 MB · DICOM</span></div>
+          </div>
+          <div class="file-card">
+            <div class="fc-head">
+              <div class="fc-type-icon" style="background:rgba(26,140,92,0.1)"><i class="ti ti-heartbeat" style="font-size:19px;color:#1A8C5C"></i></div>
+              <div><div class="fc-info-title">ECG Report</div><div class="fc-info-date">05 May 2026</div></div>
+            </div>
+            <div class="fc-meta"><span class="li-badge badge-green">Cardiology</span><span class="fc-size">0.9 MB · PDF</span></div>
+          </div>
+          <div class="file-card">
+            <div class="fc-head">
+              <div class="fc-type-icon" style="background:rgba(26,83,92,0.1)"><i class="ti ti-eye" style="font-size:19px;color:#1A535C"></i></div>
+              <div><div class="fc-info-title">Eye Pressure Test</div><div class="fc-info-date">28 Apr 2026</div></div>
+            </div>
+            <div class="fc-meta"><span class="li-badge badge-teal">Lab Result</span><span class="fc-size">0.3 MB · PDF</span></div>
+          </div>
+          <div class="file-card">
+            <div class="fc-head">
+              <div class="fc-type-icon" style="background:rgba(192,57,43,0.1)"><i class="ti ti-droplet" style="font-size:19px;color:#C0392B"></i></div>
+              <div><div class="fc-info-title">HbA1c Blood Sugar</div><div class="fc-info-date">20 Apr 2026</div></div>
+            </div>
+            <div class="fc-meta"><span class="li-badge badge-rose">Lab Result</span><span class="fc-size">0.6 MB · PDF</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIND DOCTORS -->
+      <div class="panel" id="panel-patient-doctors">
+        <div class="page-header">
+          <div class="page-title">Find Doctors</div>
+          <div class="page-sub">Search verified specialists near you</div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-input-wrap"><i class="ti ti-search"></i><input type="text" placeholder="Search by name or specialty…"></div>
+          <select class="form-control" style="width:160px;padding:8px 12px;font-size:13px">
+            <option>All Specialties</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Dermatology</option>
+            <option>General Practice</option>
+            <option>Pediatrics</option>
+          </select>
+          <select class="form-control" style="width:160px;padding:8px 12px;font-size:13px">
+            <option>All Locations</option>
+            <option>F-10 Islamabad</option>
+            <option>G-9 Islamabad</option>
+            <option>Blue Area</option>
+            <option>DHA Lahore</option>
+          </select>
+          <button class="filter-chip active">Available Today</button>
+        </div>
+
+        <div class="doctor-grid">
+          <div class="doctor-card">
+            <div class="dc-top">
+              <div class="avatar av-lg" style="background:linear-gradient(135deg,#C0392B,#922B21)">SR</div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                  <div>
+                    <div class="dc-name">Dr. Sara Raza</div>
+                    <div class="dc-spec">Cardiologist</div>
+                    <div class="dc-location"><i class="ti ti-map-pin" style="font-size:12px"></i> F-10, Islamabad</div>
+                  </div>
+                  <span class="dc-avail yes"><span class="avail-dot"></span>Available</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:6px">
+                  <div class="stars">★★★★★</div>
+                  <span class="dc-rating">4.9</span>
+                  <span style="font-size:11px;color:var(--text-m)">(127 reviews)</span>
+                </div>
+              </div>
+            </div>
+            <div class="dc-meta">
+              <div><div class="dc-fee">Rs. 2,500 <span class="dc-fee-label">/ consult</span></div></div>
+              <button class="btn btn-primary btn-sm" onclick="showPanel('patient-appointments')"><i class="ti ti-calendar-plus"></i> Book Now</button>
+            </div>
+          </div>
+
+          <div class="doctor-card">
+            <div class="dc-top">
+              <div class="avatar av-lg" style="background:linear-gradient(135deg,#185FA5,#134d87)">AK</div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                  <div>
+                    <div class="dc-name">Dr. Adeel Khan</div>
+                    <div class="dc-spec">General Practitioner</div>
+                    <div class="dc-location"><i class="ti ti-map-pin" style="font-size:12px"></i> Blue Area, Islamabad</div>
+                  </div>
+                  <span class="dc-avail yes"><span class="avail-dot"></span>Available</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:6px">
+                  <div class="stars">★★★★☆</div>
+                  <span class="dc-rating">4.6</span>
+                  <span style="font-size:11px;color:var(--text-m)">(84 reviews)</span>
+                </div>
+              </div>
+            </div>
+            <div class="dc-meta">
+              <div><div class="dc-fee">Rs. 1,500 <span class="dc-fee-label">/ consult</span></div></div>
+              <button class="btn btn-primary btn-sm"><i class="ti ti-calendar-plus"></i> Book Now</button>
+            </div>
+          </div>
+
+          <div class="doctor-card">
+            <div class="dc-top">
+              <div class="avatar av-lg" style="background:linear-gradient(135deg,#1A8C5C,#14724a)">NQ</div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                  <div>
+                    <div class="dc-name">Dr. Nadia Qureshi</div>
+                    <div class="dc-spec">Neurologist</div>
+                    <div class="dc-location"><i class="ti ti-map-pin" style="font-size:12px"></i> G-9, Islamabad</div>
+                  </div>
+                  <span class="dc-avail no"><span class="avail-dot"></span>Unavailable</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:6px">
+                  <div class="stars">★★★★★</div>
+                  <span class="dc-rating">5.0</span>
+                  <span style="font-size:11px;color:var(--text-m)">(62 reviews)</span>
+                </div>
+              </div>
+            </div>
+            <div class="dc-meta">
+              <div><div class="dc-fee">Rs. 3,000 <span class="dc-fee-label">/ consult</span></div></div>
+              <button class="btn btn-outline btn-sm">Request Slot</button>
+            </div>
+          </div>
+
+          <div class="doctor-card">
+            <div class="dc-top">
+              <div class="avatar av-lg" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">ZA</div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                  <div>
+                    <div class="dc-name">Dr. Zeeshan Akhtar</div>
+                    <div class="dc-spec">Dermatologist</div>
+                    <div class="dc-location"><i class="ti ti-map-pin" style="font-size:12px"></i> DHA Phase 2, Lahore</div>
+                  </div>
+                  <span class="dc-avail yes"><span class="avail-dot"></span>Available</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:6px">
+                  <div class="stars">★★★★☆</div>
+                  <span class="dc-rating">4.7</span>
+                  <span style="font-size:11px;color:var(--text-m)">(99 reviews)</span>
+                </div>
+              </div>
+            </div>
+            <div class="dc-meta">
+              <div><div class="dc-fee">Rs. 2,000 <span class="dc-fee-label">/ consult</span></div></div>
+              <button class="btn btn-primary btn-sm"><i class="ti ti-calendar-plus"></i> Book Now</button>
+            </div>
+          </div>
+
+          <div class="doctor-card">
+            <div class="dc-top">
+              <div class="avatar av-lg" style="background:linear-gradient(135deg,#d4820a,#b8700a)">FA</div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                  <div>
+                    <div class="dc-name">Dr. Fatima Awan</div>
+                    <div class="dc-spec">Pediatrician</div>
+                    <div class="dc-location"><i class="ti ti-map-pin" style="font-size:12px"></i> Bahria Town, Rawalpindi</div>
+                  </div>
+                  <span class="dc-avail yes"><span class="avail-dot"></span>Available</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:6px">
+                  <div class="stars">★★★★★</div>
+                  <span class="dc-rating">4.8</span>
+                  <span style="font-size:11px;color:var(--text-m)">(53 reviews)</span>
+                </div>
+              </div>
+            </div>
+            <div class="dc-meta">
+              <div><div class="dc-fee">Rs. 1,800 <span class="dc-fee-label">/ consult</span></div></div>
+              <button class="btn btn-primary btn-sm"><i class="ti ti-calendar-plus"></i> Book Now</button>
+            </div>
+          </div>
+
+          <div class="doctor-card">
+            <div class="dc-top">
+              <div class="avatar av-lg" style="background:linear-gradient(135deg,#2c3e50,#1a252f)">MH</div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                  <div>
+                    <div class="dc-name">Dr. Mohsin Hayat</div>
+                    <div class="dc-spec">Orthopedic Surgeon</div>
+                    <div class="dc-location"><i class="ti ti-map-pin" style="font-size:12px"></i> Wapda Town, Lahore</div>
+                  </div>
+                  <span class="dc-avail no"><span class="avail-dot"></span>Unavailable</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:6px">
+                  <div class="stars">★★★★☆</div>
+                  <span class="dc-rating">4.5</span>
+                  <span style="font-size:11px;color:var(--text-m)">(71 reviews)</span>
+                </div>
+              </div>
+            </div>
+            <div class="dc-meta">
+              <div><div class="dc-fee">Rs. 3,500 <span class="dc-fee-label">/ consult</span></div></div>
+              <button class="btn btn-outline btn-sm">Request Slot</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENT APPOINTMENTS -->
+      <div class="panel" id="panel-patient-appointments">
+        <div class="page-header">
+          <div class="page-title">Appointments</div>
+          <div class="page-sub">Manage your upcoming and past visits</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <div class="filter-bar" style="margin-bottom:0">
+            <button class="filter-chip active">Upcoming</button>
+            <button class="filter-chip">Past Visits</button>
+            <button class="filter-chip">Cancelled</button>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="showPanel('patient-doctors')"><i class="ti ti-plus"></i> Book New</button>
+        </div>
+
+        <div class="appt-card">
+          <div class="appt-date-box"><div class="appt-day">28</div><div class="appt-mon">May</div></div>
+          <div class="appt-body">
+            <div class="appt-title">Cardiology Consultation</div>
+            <div class="appt-doctor">Dr. Sara Raza — Cardiologist, F-10 Islamabad</div>
+            <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 10:00 AM · 45 min session</div>
+          </div>
+          <div class="appt-actions">
+            <span class="li-badge badge-green" style="font-size:11px;padding:4px 10px;margin-right:4px">Confirmed</span>
+            <button class="btn btn-outline btn-sm">Reschedule</button>
+            <button class="btn btn-danger btn-sm">Cancel</button>
+          </div>
+        </div>
+
+        <div class="appt-card">
+          <div class="appt-date-box"><div class="appt-day">03</div><div class="appt-mon">Jun</div></div>
+          <div class="appt-body">
+            <div class="appt-title">General Checkup</div>
+            <div class="appt-doctor">Dr. Adeel Khan — GP, Blue Area Islamabad</div>
+            <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 2:30 PM · 30 min session</div>
+          </div>
+          <div class="appt-actions">
+            <span class="li-badge badge-amber" style="font-size:11px;padding:4px 10px;margin-right:4px">Pending</span>
+            <button class="btn btn-outline btn-sm">Reschedule</button>
+            <button class="btn btn-danger btn-sm">Cancel</button>
+          </div>
+        </div>
+
+        <div class="appt-card">
+          <div class="appt-date-box"><div class="appt-day">15</div><div class="appt-mon">Jun</div></div>
+          <div class="appt-body">
+            <div class="appt-title">Dermatology Follow-up</div>
+            <div class="appt-doctor">Dr. Zeeshan Akhtar — Dermatologist, DHA Lahore</div>
+            <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 11:00 AM · 20 min session</div>
+          </div>
+          <div class="appt-actions">
+            <span class="li-badge badge-blue" style="font-size:11px;padding:4px 10px;margin-right:4px">Scheduled</span>
+            <button class="btn btn-outline btn-sm">Reschedule</button>
+            <button class="btn btn-danger btn-sm">Cancel</button>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;margin-bottom:12px">
+          <div class="sec-title">Past Visits</div>
+        </div>
+        <div class="appt-card" style="opacity:.65">
+          <div class="appt-date-box" style="background:rgba(26,83,92,0.04)"><div class="appt-day">08</div><div class="appt-mon">May</div></div>
+          <div class="appt-body">
+            <div class="appt-title">Cardiac Follow-up</div>
+            <div class="appt-doctor">Dr. Sara Raza — Cardiologist</div>
+            <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 9:30 AM</div>
+          </div>
+          <div class="appt-actions">
+            <span class="li-badge badge-gray" style="font-size:11px;padding:4px 10px;margin-right:4px">Completed</span>
+            <button class="btn btn-ghost-sm" style="border:1px solid rgba(26,83,92,0.15)">View Summary</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENT PERMISSIONS -->
+      <div class="panel" id="panel-patient-permissions">
+        <div class="page-header">
+          <div class="page-title">Permissions</div>
+          <div class="page-sub">Control which doctors can access your medical records</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <div class="sec-title">Active Permissions (2)</div>
+          <button class="btn btn-primary btn-sm"><i class="ti ti-plus"></i> Grant Access</button>
+        </div>
+
+        <div class="perm-card">
+          <div class="avatar av-md" style="background:linear-gradient(135deg,#C0392B,#922B21)">SR</div>
+          <div class="perm-body">
+            <div class="perm-name">Dr. Sara Raza</div>
+            <div class="perm-level">Full Access · Cardiologist</div>
+            <div class="perm-expiry"><i class="ti ti-calendar" style="font-size:11px"></i> Expires 30 May 2026</div>
+          </div>
+          <span class="li-badge badge-green" style="font-size:11px;padding:4px 10px">Active</span>
+          <div class="perm-actions">
+            <button class="btn btn-outline btn-sm">Modify</button>
+            <button class="btn btn-danger btn-sm">Revoke</button>
+          </div>
+        </div>
+
+        <div class="perm-card">
+          <div class="avatar av-md" style="background:linear-gradient(135deg,#185FA5,#134d87)">AK</div>
+          <div class="perm-body">
+            <div class="perm-name">Dr. Adeel Khan</div>
+            <div class="perm-level">Lab Results Only · General Practitioner</div>
+            <div class="perm-expiry"><i class="ti ti-calendar" style="font-size:11px"></i> Expires 10 Jun 2026</div>
+          </div>
+          <span class="li-badge badge-green" style="font-size:11px;padding:4px 10px">Active</span>
+          <div class="perm-actions">
+            <button class="btn btn-outline btn-sm">Modify</button>
+            <button class="btn btn-danger btn-sm">Revoke</button>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;margin-bottom:12px">
+          <div class="sec-title">Expired Permissions (1)</div>
+        </div>
+        <div class="perm-card" style="opacity:.6">
+          <div class="avatar av-md" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">ZA</div>
+          <div class="perm-body">
+            <div class="perm-name">Dr. Zeeshan Akhtar</div>
+            <div class="perm-level">Prescription History Only</div>
+            <div class="perm-expiry"><i class="ti ti-calendar" style="font-size:11px"></i> Expired 1 May 2026</div>
+          </div>
+          <span class="li-badge badge-gray" style="font-size:11px;padding:4px 10px">Expired</span>
+          <div class="perm-actions">
+            <button class="btn btn-outline btn-sm">Renew</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ╔══════════════════════════════════════╗
+           ║       DOCTOR PANELS                  ║
+           ╚══════════════════════════════════════╝ -->
+
+      <!-- DOCTOR DASHBOARD -->
+      <div class="panel" id="panel-doctor-dashboard">
+        <div class="page-header">
+          <div class="page-title">Good morning, Dr. Sara 👋</div>
+          <div class="page-sub">You have 6 appointments today</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card" style="--stat-color:#1A535C;--stat-bg:rgba(26,83,92,0.08);--stat-border:rgba(26,83,92,0.15);--stat-ic:#1A535C">
+            <div class="stat-icon"><i class="ti ti-calendar-today"></i></div>
+            <div class="stat-body"><div class="stat-val">6</div><div class="stat-label">Today's Appointments</div><div class="stat-delta delta-up"><i class="ti ti-check" style="font-size:12px"></i> 4 confirmed</div></div>
+          </div>
+          <div class="stat-card" style="--stat-color:#185FA5;--stat-bg:rgba(24,95,165,0.08);--stat-border:rgba(24,95,165,0.15);--stat-ic:#185FA5">
+            <div class="stat-icon"><i class="ti ti-users"></i></div>
+            <div class="stat-body"><div class="stat-val">24</div><div class="stat-label">Active Patients</div><div class="stat-delta" style="color:#185FA5"><i class="ti ti-arrow-up" style="font-size:12px"></i> +3 this week</div></div>
+          </div>
+          <div class="stat-card" style="--stat-color:#d4820a;--stat-bg:rgba(212,130,10,0.08);--stat-border:rgba(212,130,10,0.15);--stat-ic:#d4820a">
+            <div class="stat-icon"><i class="ti ti-inbox"></i></div>
+            <div class="stat-body"><div class="stat-val">5</div><div class="stat-label">Pending Requests</div><div class="stat-delta" style="color:#d4820a"><i class="ti ti-clock" style="font-size:12px"></i> Needs review</div></div>
+          </div>
+          <div class="stat-card" style="--stat-color:#1A8C5C;--stat-bg:rgba(26,140,92,0.08);--stat-border:rgba(26,140,92,0.15);--stat-ic:#1A8C5C">
+            <div class="stat-icon"><i class="ti ti-files"></i></div>
+            <div class="stat-body"><div class="stat-val">12</div><div class="stat-label">Records Uploaded (May)</div><div class="stat-delta delta-up"><i class="ti ti-trending-up" style="font-size:12px"></i> 20% more</div></div>
+          </div>
+        </div>
+
+        <div class="col-7-5">
+          <div>
+            <!-- Appointment Requests -->
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-head">
+                <div class="sec-title">Appointment Requests</div>
+                <span class="li-badge badge-amber" style="font-size:11px">5 pending</span>
+              </div>
+              <div class="req-card">
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#2c3e50,#1a252f)">AZ</div>
+                <div class="req-body">
+                  <div class="req-name">Ayesha Zaidi</div>
+                  <div class="req-meta">Cardiology · 28 May · 10:00 AM</div>
+                </div>
+                <div class="req-actions">
+                  <button class="btn btn-success btn-xs"><i class="ti ti-check"></i> Accept</button>
+                  <button class="btn btn-danger btn-xs"><i class="ti ti-x"></i> Decline</button>
+                </div>
+              </div>
+              <div class="req-card">
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#d4820a,#b8700a)">MF</div>
+                <div class="req-body">
+                  <div class="req-name">Muhammad Farhan</div>
+                  <div class="req-meta">Follow-up · 29 May · 11:30 AM</div>
+                </div>
+                <div class="req-actions">
+                  <button class="btn btn-success btn-xs"><i class="ti ti-check"></i> Accept</button>
+                  <button class="btn btn-danger btn-xs"><i class="ti ti-x"></i> Decline</button>
+                </div>
+              </div>
+              <div class="req-card">
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">SN</div>
+                <div class="req-body">
+                  <div class="req-name">Sana Naseem</div>
+                  <div class="req-meta">New Patient · 30 May · 3:00 PM</div>
+                </div>
+                <div class="req-actions">
+                  <button class="btn btn-success btn-xs"><i class="ti ti-check"></i> Accept</button>
+                  <button class="btn btn-danger btn-xs"><i class="ti ti-x"></i> Decline</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Today Schedule -->
+            <div class="card">
+              <div class="sec-title" style="margin-bottom:14px">Today's Schedule</div>
+              <div class="list-item">
+                <div style="font-size:11px;font-weight:600;color:var(--text-m);width:50px;flex-shrink:0">9:00 AM</div>
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#185FA5,#134d87)">KA</div>
+                <div class="li-body"><div class="li-title">Khalid Aslam</div><div class="li-sub">Follow-up · Palpitations</div></div>
+                <span class="li-badge badge-green">Confirmed</span>
+              </div>
+              <div class="list-item">
+                <div style="font-size:11px;font-weight:600;color:var(--text-m);width:50px;flex-shrink:0">10:00 AM</div>
+                <div class="avatar av-sm">AZ</div>
+                <div class="li-body"><div class="li-title">Ayesha Zaidi</div><div class="li-sub">Consultation · Arrhythmia</div></div>
+                <span class="li-badge badge-green">Confirmed</span>
+              </div>
+              <div class="list-item">
+                <div style="font-size:11px;font-weight:600;color:var(--text-m);width:50px;flex-shrink:0">12:00 PM</div>
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#d4820a,#b8700a)">RS</div>
+                <div class="li-body"><div class="li-title">Rabia Shah</div><div class="li-sub">New Patient · Chest Pain</div></div>
+                <span class="li-badge badge-amber">Pending</span>
+              </div>
+              <div class="list-item">
+                <div style="font-size:11px;font-weight:600;color:var(--text-m);width:50px;flex-shrink:0">3:00 PM</div>
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#1A8C5C,#14724a)">FQ</div>
+                <div class="li-body"><div class="li-title">Farida Qureshi</div><div class="li-sub">Post-surgery Review</div></div>
+                <span class="li-badge badge-green">Confirmed</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <!-- Mini bar chart -->
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-title" style="margin-bottom:16px">Patients This Week</div>
+              <div class="mini-chart" id="doc-chart"></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px">
+                <span style="font-size:10px;color:var(--text-m)">Mon</span>
+                <span style="font-size:10px;color:var(--text-m)">Tue</span>
+                <span style="font-size:10px;color:var(--text-m)">Wed</span>
+                <span style="font-size:10px;color:var(--text-m)">Thu</span>
+                <span style="font-size:10px;color:var(--text-m)">Fri</span>
+                <span style="font-size:10px;color:var(--text-m)">Sat</span>
+                <span style="font-size:10px;color:var(--text-m)">Sun</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="sec-title" style="margin-bottom:12px">Quick Actions</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="btn btn-outline" style="justify-content:flex-start" onclick="showPanel('doctor-upload')"><i class="ti ti-upload" style="color:#1A535C"></i> Upload Patient Record</button>
+                <button class="btn btn-outline" style="justify-content:flex-start" onclick="showPanel('doctor-patients')"><i class="ti ti-users" style="color:#1A535C"></i> View My Patients</button>
+                <button class="btn btn-outline" style="justify-content:flex-start" onclick="showPanel('doctor-appointments')"><i class="ti ti-calendar" style="color:#1A535C"></i> Manage Schedule</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCTOR MY PATIENTS -->
+      <div class="panel" id="panel-doctor-patients">
+        <div class="page-header">
+          <div class="page-title">My Patients</div>
+          <div class="page-sub">Patients who have granted you record access</div>
+        </div>
+        <div class="filter-bar">
+          <div class="search-input-wrap"><i class="ti ti-search"></i><input type="text" placeholder="Search by name or CNIC…"></div>
+          <button class="filter-chip active">All</button>
+          <button class="filter-chip">Full Access</button>
+          <button class="filter-chip">Limited Access</button>
+        </div>
+        <div class="patient-list">
+          <div class="patient-row">
+            <div class="avatar av-md">AZ</div>
+            <div class="pat-info">
+              <div class="pat-name">Ayesha Zaidi</div>
+              <div class="pat-cnic">CNIC: 61101-1234567-8 · F-10 Islamabad</div>
+            </div>
+            <span class="li-badge badge-green" style="font-size:11px">Full Access</span>
+            <div class="pat-actions">
+              <button class="btn btn-primary btn-sm"><i class="ti ti-folder-open"></i> View Records</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-pill"></i> Upload Rx</button>
+            </div>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-md" style="background:linear-gradient(135deg,#185FA5,#134d87)">KA</div>
+            <div class="pat-info">
+              <div class="pat-name">Khalid Aslam</div>
+              <div class="pat-cnic">CNIC: 35202-9876543-2 · Blue Area Islamabad</div>
+            </div>
+            <span class="li-badge badge-blue" style="font-size:11px">Lab Only</span>
+            <div class="pat-actions">
+              <button class="btn btn-primary btn-sm"><i class="ti ti-folder-open"></i> View Records</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-pill"></i> Upload Rx</button>
+            </div>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-md" style="background:linear-gradient(135deg,#d4820a,#b8700a)">RS</div>
+            <div class="pat-info">
+              <div class="pat-name">Rabia Shah</div>
+              <div class="pat-cnic">CNIC: 42301-5678901-4 · G-9 Islamabad</div>
+            </div>
+            <span class="li-badge badge-green" style="font-size:11px">Full Access</span>
+            <div class="pat-actions">
+              <button class="btn btn-primary btn-sm"><i class="ti ti-folder-open"></i> View Records</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-pill"></i> Upload Rx</button>
+            </div>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-md" style="background:linear-gradient(135deg,#1A8C5C,#14724a)">FQ</div>
+            <div class="pat-info">
+              <div class="pat-name">Farida Qureshi</div>
+              <div class="pat-cnic">CNIC: 38000-2345678-0 · DHA Lahore</div>
+            </div>
+            <span class="li-badge badge-amber" style="font-size:11px">Rx Only</span>
+            <div class="pat-actions">
+              <button class="btn btn-primary btn-sm"><i class="ti ti-folder-open"></i> View Records</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-pill"></i> Upload Rx</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCTOR APPOINTMENTS -->
+      <div class="panel" id="panel-doctor-appointments">
+        <div class="page-header">
+          <div class="page-title">Appointments</div>
+          <div class="page-sub">Manage your schedule and patient visits</div>
+        </div>
+
+        <div class="col-7-5">
+          <div>
+            <div class="filter-bar">
+              <button class="filter-chip active">Today</button>
+              <button class="filter-chip">This Week</button>
+              <button class="filter-chip">This Month</button>
+              <button class="filter-chip">Pending</button>
+            </div>
+
+            <div class="appt-card">
+              <div class="appt-date-box"><div class="appt-day">24</div><div class="appt-mon">May</div></div>
+              <div class="appt-body">
+                <div class="appt-title">Ayesha Zaidi — Arrhythmia Consult</div>
+                <div class="appt-doctor">New appointment request</div>
+                <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 10:00 AM</div>
+              </div>
+              <div class="appt-actions">
+                <button class="btn btn-success btn-sm"><i class="ti ti-check"></i> Accept</button>
+                <button class="btn btn-danger btn-sm"><i class="ti ti-x"></i> Decline</button>
+              </div>
+            </div>
+
+            <div class="appt-card">
+              <div class="appt-date-box"><div class="appt-day">24</div><div class="appt-mon">May</div></div>
+              <div class="appt-body">
+                <div class="appt-title">Khalid Aslam — Palpitations F/U</div>
+                <div class="appt-doctor">Confirmed · Returning Patient</div>
+                <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 9:00 AM</div>
+              </div>
+              <div class="appt-actions">
+                <span class="li-badge badge-green">Confirmed</span>
+                <button class="btn btn-outline btn-sm">View Notes</button>
+              </div>
+            </div>
+
+            <div class="appt-card">
+              <div class="appt-date-box"><div class="appt-day">25</div><div class="appt-mon">May</div></div>
+              <div class="appt-body">
+                <div class="appt-title">Rabia Shah — New Patient Consult</div>
+                <div class="appt-doctor">Confirmed · First Visit</div>
+                <div class="appt-time"><i class="ti ti-clock" style="font-size:12px"></i> 12:00 PM</div>
+              </div>
+              <div class="appt-actions">
+                <span class="li-badge badge-green">Confirmed</span>
+                <button class="btn btn-outline btn-sm">View Notes</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Calendar -->
+          <div>
+            <div class="card">
+              <div class="sec-head">
+                <div class="sec-title">May 2026</div>
+                <div style="display:flex;gap:4px">
+                  <button class="btn-ghost-sm" style="border:1px solid rgba(26,83,92,0.14)"><i class="ti ti-chevron-left" style="font-size:13px"></i></button>
+                  <button class="btn-ghost-sm" style="border:1px solid rgba(26,83,92,0.14)"><i class="ti ti-chevron-right" style="font-size:13px"></i></button>
+                </div>
+              </div>
+              <div class="cal-header">
+                <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+              </div>
+              <div class="cal-grid" id="cal-grid">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCTOR UPLOAD RECORDS -->
+      <div class="panel" id="panel-doctor-upload">
+        <div class="page-header">
+          <div class="page-title">Upload Records</div>
+          <div class="page-sub">Send prescriptions and reports directly to patient wallets</div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="sec-title" style="margin-bottom:20px">Upload to Patient Wallet</div>
+            <div class="form-group">
+              <label class="form-label">Select Patient</label>
+              <select class="form-control">
+                <option>— Choose patient —</option>
+                <option>Ayesha Zaidi (61101-1234567-8)</option>
+                <option>Khalid Aslam (35202-9876543-2)</option>
+                <option>Rabia Shah (42301-5678901-4)</option>
+                <option>Farida Qureshi (38000-2345678-0)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Record Type</label>
+              <select class="form-control">
+                <option>Prescription</option>
+                <option>Lab Request</option>
+                <option>Diagnosis Report</option>
+                <option>Referral Letter</option>
+                <option>Radiology Order</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Upload File</label>
+              <div class="upload-zone" style="padding:24px 16px">
+                <div class="upload-icon" style="width:40px;height:40px;border-radius:10px;margin-bottom:10px"><i class="ti ti-cloud-upload" style="font-size:20px;color:#1A535C"></i></div>
+                <div class="upload-title" style="font-size:13px">Drop file here or <strong style="color:#1A535C;cursor:pointer">browse</strong></div>
+                <div class="upload-sub" style="font-size:11px">PDF, PNG, JPG · Max 25 MB</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Clinical Notes</label>
+              <textarea class="form-control" placeholder="Add notes for the patient or next doctor…"></textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%"><i class="ti ti-send"></i> Upload to Patient Wallet</button>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-title" style="margin-bottom:12px">Recently Uploaded</div>
+              <div class="list-item">
+                <div class="li-icon" style="background:rgba(24,95,165,0.1)"><i class="ti ti-pill" style="font-size:16px;color:#185FA5"></i></div>
+                <div class="li-body"><div class="li-title">Amoxicillin Rx → Ayesha Zaidi</div><div class="li-sub">Uploaded 15 May 2026</div></div>
+                <span class="li-badge badge-blue" style="font-size:10px">Rx</span>
+              </div>
+              <div class="list-item">
+                <div class="li-icon" style="background:rgba(26,83,92,0.1)"><i class="ti ti-report-medical" style="font-size:16px;color:#1A535C"></i></div>
+                <div class="li-body"><div class="li-title">Cardiac Report → Khalid Aslam</div><div class="li-sub">Uploaded 12 May 2026</div></div>
+                <span class="li-badge badge-teal" style="font-size:10px">Report</span>
+              </div>
+              <div class="list-item">
+                <div class="li-icon" style="background:rgba(26,140,92,0.1)"><i class="ti ti-file-certificate" style="font-size:16px;color:#1A8C5C"></i></div>
+                <div class="li-body"><div class="li-title">Referral Letter → Rabia Shah</div><div class="li-sub">Uploaded 10 May 2026</div></div>
+                <span class="li-badge badge-green" style="font-size:10px">Referral</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sec-title" style="margin-bottom:12px">Upload Tips</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;gap:8px;font-size:12px;color:var(--text-s)"><i class="ti ti-shield-check" style="color:#1A8C5C;flex-shrink:0;margin-top:1px"></i> All uploads are end-to-end encrypted</div>
+                <div style="display:flex;gap:8px;font-size:12px;color:var(--text-s)"><i class="ti ti-bell" style="color:#d4820a;flex-shrink:0;margin-top:1px"></i> Patient is notified immediately</div>
+                <div style="display:flex;gap:8px;font-size:12px;color:var(--text-s)"><i class="ti ti-eye" style="color:#185FA5;flex-shrink:0;margin-top:1px"></i> Only accessible with patient consent</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCTOR PROFILE -->
+      <div class="panel" id="panel-doctor-profile">
+        <div class="page-header">
+          <div class="page-title">My Profile</div>
+          <div class="page-sub">Manage your professional information and listing</div>
+        </div>
+        <div class="col-7-5">
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid rgba(26,83,92,0.08)">
+              <div class="avatar" style="width:72px;height:72px;font-size:26px;background:linear-gradient(135deg,#C0392B,#922B21)">SR</div>
+              <div>
+                <div style="font-size:18px;font-weight:600;color:#1A535C">Dr. Sara Raza</div>
+                <div style="font-size:13px;color:var(--text-s);margin-top:3px">MBBS, FCPS (Cardiology) · PMC Reg. 12345</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span class="li-badge badge-green" style="font-size:11px">Verified</span><span class="li-badge badge-teal" style="font-size:11px">Cardiologist</span></div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="margin-left:auto"><i class="ti ti-edit"></i> Edit</button>
+            </div>
+            <div class="two-col">
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" value="Dr. Sara Raza"></div>
+              <div class="form-group"><label class="form-label">Specialty</label><input class="form-control" value="Cardiologist"></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="sara.raza@healthsync.pk"></div>
+              <div class="form-group"><label class="form-label">Phone</label><input class="form-control" value="+92 300 1234567"></div>
+              <div class="form-group"><label class="form-label">Clinic Location</label><input class="form-control" value="F-10 Markaz, Islamabad"></div>
+              <div class="form-group"><label class="form-label">Consultation Fee</label><input class="form-control" value="Rs. 2,500"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Bio</label><textarea class="form-control">Cardiologist with 12 years of clinical experience. Specialises in cardiac arrhythmia, heart failure, and preventive cardiology. FCPS (Cardiology) from CPSP.</textarea></div>
+            <button class="btn btn-primary"><i class="ti ti-device-floppy"></i> Save Changes</button>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-title" style="margin-bottom:14px">Profile Stats</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-s)">Profile Views</span><strong style="color:#1A535C">248</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-s)">Avg. Rating</span><strong style="color:#1A535C">4.9 / 5</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-s)">Total Reviews</span><strong style="color:#1A535C">127</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-s)">Patients Served</span><strong style="color:#1A535C">1,240+</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sec-title" style="margin-bottom:12px">Availability</div>
+              <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(26,83,92,0.06)"><span style="color:var(--text-s)">Mon–Fri</span><span style="color:#1A535C;font-weight:500">9:00 AM – 5:00 PM</span></div>
+                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(26,83,92,0.06)"><span style="color:var(--text-s)">Saturday</span><span style="color:#1A535C;font-weight:500">10:00 AM – 2:00 PM</span></div>
+                <div style="display:flex;justify-content:space-between;padding:6px 0"><span style="color:var(--text-s)">Sunday</span><span style="color:var(--text-m)">Closed</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ╔══════════════════════════════════════╗
+           ║       ADMIN PANELS                   ║
+           ╚══════════════════════════════════════╝ -->
+
+      <!-- ADMIN DASHBOARD -->
+      <div class="panel" id="panel-admin-dashboard">
+        <div class="page-header">
+          <div class="page-title">Admin Overview</div>
+          <div class="page-sub">Platform health & activity — HealthSync Pakistan</div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px">
+          <div class="admin-stat">
+            <div class="as-val">1,842</div>
+            <div class="as-label">Total Users</div>
+            <div class="as-icon"><i class="ti ti-users"></i></div>
+          </div>
+          <div class="admin-stat" style="background:linear-gradient(135deg,#185FA5,#134d87)">
+            <div class="as-val">214</div>
+            <div class="as-label">Verified Doctors</div>
+            <div class="as-icon"><i class="ti ti-stethoscope"></i></div>
+          </div>
+          <div class="admin-stat" style="background:linear-gradient(135deg,#d4820a,#b8700a)">
+            <div class="as-val">18</div>
+            <div class="as-label">Pending Verifications</div>
+            <div class="as-icon"><i class="ti ti-clock"></i></div>
+          </div>
+          <div class="admin-stat" style="background:linear-gradient(135deg,#C0392B,#922B21)">
+            <div class="as-val">7</div>
+            <div class="as-label">Open Complaints</div>
+            <div class="as-icon"><i class="ti ti-alert-circle"></i></div>
+          </div>
+          <div class="admin-stat" style="background:linear-gradient(135deg,#1A8C5C,#14724a)">
+            <div class="as-val">9,406</div>
+            <div class="as-label">Records Stored</div>
+            <div class="as-icon"><i class="ti ti-database"></i></div>
+          </div>
+        </div>
+
+        <div class="col-7-5">
+          <div>
+            <!-- Recent Activity -->
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-head"><div class="sec-title">Platform Activity</div><span class="sec-link">View log <i class="ti ti-arrow-right" style="font-size:12px"></i></span></div>
+              <div class="log-item">
+                <div class="log-badge" style="background:rgba(26,140,92,0.1)"><i class="ti ti-shield-check" style="color:#1A8C5C;font-size:13px"></i></div>
+                <div class="log-body"><div class="log-action">Doctor Verified</div><div class="log-detail">Dr. Adeel Khan — General Practitioner approved</div></div>
+                <div class="log-time">12 min ago</div>
+              </div>
+              <div class="log-item">
+                <div class="log-badge" style="background:rgba(24,95,165,0.1)"><i class="ti ti-user-plus" style="color:#185FA5;font-size:13px"></i></div>
+                <div class="log-body"><div class="log-action">New User Registered</div><div class="log-detail">Sana Naseem joined as Patient</div></div>
+                <div class="log-time">25 min ago</div>
+              </div>
+              <div class="log-item">
+                <div class="log-badge" style="background:rgba(192,57,43,0.1)"><i class="ti ti-alert-circle" style="color:#C0392B;font-size:13px"></i></div>
+                <div class="log-body"><div class="log-action">Complaint Filed</div><div class="log-detail">Patient reported incorrect prescription upload</div></div>
+                <div class="log-time">1 hr ago</div>
+              </div>
+              <div class="log-item">
+                <div class="log-badge" style="background:rgba(26,83,92,0.08)"><i class="ti ti-upload" style="color:#1A535C;font-size:13px"></i></div>
+                <div class="log-body"><div class="log-action">Records Uploaded</div><div class="log-detail">14 records uploaded across 8 patients</div></div>
+                <div class="log-time">2 hrs ago</div>
+              </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="card">
+              <div class="sec-head"><div class="sec-title">Recent Users</div><button class="btn btn-outline btn-sm" onclick="showPanel('admin-users')">Manage All</button></div>
+              <div class="list-item">
+                <div class="avatar av-sm">AZ</div>
+                <div class="li-body"><div class="li-title">Ayesha Zaidi</div><div class="li-sub">Patient · Registered 20 May 2026</div></div>
+                <span class="li-badge badge-teal">Active</span>
+              </div>
+              <div class="list-item">
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#C0392B,#922B21)">SR</div>
+                <div class="li-body"><div class="li-title">Dr. Sara Raza</div><div class="li-sub">Doctor · Verified · 127 Patients</div></div>
+                <span class="li-badge badge-green">Verified</span>
+              </div>
+              <div class="list-item">
+                <div class="avatar av-sm" style="background:linear-gradient(135deg,#d4820a,#b8700a)">MF</div>
+                <div class="li-body"><div class="li-title">Muhammad Farhan</div><div class="li-sub">Patient · Registered 18 May 2026</div></div>
+                <span class="li-badge badge-teal">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="sec-title" style="margin-bottom:14px">Pending Tasks</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(212,130,10,0.06);border:1px solid rgba(212,130,10,0.15);border-radius:10px;cursor:pointer" onclick="showPanel('admin-verify')">
+                  <i class="ti ti-clock" style="color:#d4820a;font-size:17px"></i>
+                  <div style="flex:1"><div style="font-size:12px;font-weight:500;color:#1A535C">18 doctors awaiting verification</div></div>
+                  <i class="ti ti-chevron-right" style="font-size:13px;color:var(--text-m)"></i>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(192,57,43,0.06);border:1px solid rgba(192,57,43,0.12);border-radius:10px;cursor:pointer" onclick="showPanel('admin-complaints')">
+                  <i class="ti ti-alert-triangle" style="color:#C0392B;font-size:17px"></i>
+                  <div style="flex:1"><div style="font-size:12px;font-weight:500;color:#1A535C">7 unresolved complaints</div></div>
+                  <i class="ti ti-chevron-right" style="font-size:13px;color:var(--text-m)"></i>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(26,83,92,0.05);border:1px solid rgba(26,83,92,0.1);border-radius:10px;">
+                  <i class="ti ti-check" style="color:#1A8C5C;font-size:17px"></i>
+                  <div style="flex:1"><div style="font-size:12px;font-weight:500;color:#1A535C">Platform is healthy</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sec-title" style="margin-bottom:12px">System Stats</div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+                <div style="display:flex;justify-content:space-between"><span style="color:var(--text-s)">Uptime</span><strong style="color:#1A8C5C">99.97%</strong></div>
+                <div style="display:flex;justify-content:space-between"><span style="color:var(--text-s)">Storage Used</span><strong style="color:#1A535C">48.2 GB / 500 GB</strong></div>
+                <div style="display:flex;justify-content:space-between"><span style="color:var(--text-s)">API Calls Today</span><strong style="color:#1A535C">12,840</strong></div>
+                <div style="display:flex;justify-content:space-between"><span style="color:var(--text-s)">Last Backup</span><strong style="color:#1A535C">2 hrs ago</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN VERIFY DOCTORS -->
+      <div class="panel" id="panel-admin-verify">
+        <div class="page-header">
+          <div class="page-title">Verify Doctors</div>
+          <div class="page-sub">Review and approve doctor registration applications</div>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-chip active">Pending (18)</button>
+          <button class="filter-chip">Approved</button>
+          <button class="filter-chip">Rejected</button>
+          <div class="search-input-wrap" style="margin-left:auto"><i class="ti ti-search"></i><input type="text" placeholder="Search applicants…"></div>
+        </div>
+
+        <div class="verify-card">
+          <div class="avatar av-lg" style="background:linear-gradient(135deg,#185FA5,#134d87)">TA</div>
+          <div class="vc-body">
+            <div class="vc-name">Dr. Tariq Ahmed</div>
+            <div class="vc-spec">Neurologist · Aga Khan Hospital Karachi</div>
+            <div class="vc-docs"><i class="ti ti-file-check" style="font-size:13px;color:#1A8C5C"></i> PMC Certificate · MBBS Degree · FCPS Certificate · CNIC</div>
+            <div class="vc-actions">
+              <button class="btn btn-success btn-sm"><i class="ti ti-shield-check"></i> Approve</button>
+              <button class="btn btn-danger btn-sm"><i class="ti ti-shield-x"></i> Reject</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View Docs</button>
+            </div>
+          </div>
+          <span class="li-badge badge-amber" style="font-size:11px">Pending</span>
+        </div>
+
+        <div class="verify-card">
+          <div class="avatar av-lg" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">HM</div>
+          <div class="vc-body">
+            <div class="vc-name">Dr. Hina Malik</div>
+            <div class="vc-spec">Dermatologist · Shaukat Khanum Lahore</div>
+            <div class="vc-docs"><i class="ti ti-file-check" style="font-size:13px;color:#1A8C5C"></i> PMC Certificate · MBBS · MD Dermatology · CNIC</div>
+            <div class="vc-actions">
+              <button class="btn btn-success btn-sm"><i class="ti ti-shield-check"></i> Approve</button>
+              <button class="btn btn-danger btn-sm"><i class="ti ti-shield-x"></i> Reject</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View Docs</button>
+            </div>
+          </div>
+          <span class="li-badge badge-amber" style="font-size:11px">Pending</span>
+        </div>
+
+        <div class="verify-card">
+          <div class="avatar av-lg" style="background:linear-gradient(135deg,#1A8C5C,#14724a)">RB</div>
+          <div class="vc-body">
+            <div class="vc-name">Dr. Raza Baig</div>
+            <div class="vc-spec">Orthopedic Surgeon · Pakistan Institute of Medical Sciences</div>
+            <div class="vc-docs"><i class="ti ti-alert-triangle" style="font-size:13px;color:#d4820a"></i> PMC Certificate pending · MBBS uploaded · CNIC uploaded</div>
+            <div class="vc-actions">
+              <button class="btn btn-success btn-sm" disabled style="opacity:.4"><i class="ti ti-shield-check"></i> Approve</button>
+              <button class="btn btn-danger btn-sm"><i class="ti ti-shield-x"></i> Reject</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View Docs</button>
+            </div>
+          </div>
+          <span class="li-badge badge-rose" style="font-size:11px">Incomplete</span>
+        </div>
+      </div>
+
+      <!-- ADMIN MANAGE USERS -->
+      <div class="panel" id="panel-admin-users">
+        <div class="page-header">
+          <div class="page-title">Manage Users</div>
+          <div class="page-sub">View, moderate, and manage all platform accounts</div>
+        </div>
+        <div class="filter-bar">
+          <div class="search-input-wrap"><i class="ti ti-search"></i><input type="text" placeholder="Search by name, email, CNIC…"></div>
+          <button class="filter-chip active">All</button>
+          <button class="filter-chip">Patients</button>
+          <button class="filter-chip">Doctors</button>
+          <button class="filter-chip">Suspended</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="patient-row">
+            <div class="avatar av-md">AZ</div>
+            <div class="pat-info"><div class="pat-name">Ayesha Zaidi</div><div class="pat-cnic">ayesha@email.com · Patient · Islamabad</div></div>
+            <span class="li-badge badge-teal" style="font-size:11px">Active</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View</button>
+              <button class="btn btn-danger btn-sm"><i class="ti ti-ban"></i> Suspend</button>
+            </div>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-md" style="background:linear-gradient(135deg,#C0392B,#922B21)">SR</div>
+            <div class="pat-info"><div class="pat-name">Dr. Sara Raza</div><div class="pat-cnic">sara@healthsync.pk · Doctor · Islamabad</div></div>
+            <span class="li-badge badge-green" style="font-size:11px">Verified</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View</button>
+              <button class="btn btn-danger btn-sm"><i class="ti ti-ban"></i> Suspend</button>
+            </div>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-md" style="background:linear-gradient(135deg,#185FA5,#134d87)">AK</div>
+            <div class="pat-info"><div class="pat-name">Dr. Adeel Khan</div><div class="pat-cnic">adeel@healthsync.pk · Doctor · Islamabad</div></div>
+            <span class="li-badge badge-green" style="font-size:11px">Verified</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View</button>
+              <button class="btn btn-danger btn-sm"><i class="ti ti-ban"></i> Suspend</button>
+            </div>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-md" style="background:linear-gradient(135deg,#d4820a,#b8700a)">MF</div>
+            <div class="pat-info"><div class="pat-name">Muhammad Farhan</div><div class="pat-cnic">mfarhan@email.com · Patient · Lahore</div></div>
+            <span class="li-badge badge-rose" style="font-size:11px">Suspended</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View</button>
+              <button class="btn btn-success btn-sm"><i class="ti ti-check"></i> Reinstate</button>
+            </div>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-md" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">SN</div>
+            <div class="pat-info"><div class="pat-name">Sana Naseem</div><div class="pat-cnic">sana@email.com · Patient · Karachi</div></div>
+            <span class="li-badge badge-teal" style="font-size:11px">Active</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> View</button>
+              <button class="btn btn-danger btn-sm"><i class="ti ti-ban"></i> Suspend</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN COMPLAINTS -->
+      <div class="panel" id="panel-admin-complaints">
+        <div class="page-header">
+          <div class="page-title">Complaints</div>
+          <div class="page-sub">Handle user-reported issues and support tickets</div>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-chip active">Open (7)</button>
+          <button class="filter-chip">In Review</button>
+          <button class="filter-chip">Resolved</button>
+        </div>
+
+        <div class="complaint-card">
+          <div class="cc-head">
+            <div class="cc-user">
+              <div class="avatar av-sm">AZ</div>
+              <div><div class="cc-title">Ayesha Zaidi</div><div style="font-size:11px;color:var(--text-m)">Filed 22 May 2026</div></div>
+            </div>
+            <span class="li-badge badge-rose" style="font-size:11px">High Priority</span>
+          </div>
+          <div class="cc-body">Incorrect prescription was uploaded to my wallet by Dr. Adeel Khan. The medication name and dosage do not match what was prescribed during the consultation.</div>
+          <div class="cc-footer">
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-primary btn-sm"><i class="ti ti-message"></i> Respond</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> Investigate</button>
+              <button class="btn btn-success btn-sm"><i class="ti ti-check"></i> Resolve</button>
+            </div>
+            <span class="li-badge badge-rose" style="font-size:11px">Open</span>
+          </div>
+        </div>
+
+        <div class="complaint-card">
+          <div class="cc-head">
+            <div class="cc-user">
+              <div class="avatar av-sm" style="background:linear-gradient(135deg,#d4820a,#b8700a)">MF</div>
+              <div><div class="cc-title">Muhammad Farhan</div><div style="font-size:11px;color:var(--text-m)">Filed 20 May 2026</div></div>
+            </div>
+            <span class="li-badge badge-amber" style="font-size:11px">Medium</span>
+          </div>
+          <div class="cc-body">Doctor's availability shows "available today" but when I tried to book, it said no slots. This has happened twice. The listing appears to be misleading.</div>
+          <div class="cc-footer">
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-primary btn-sm"><i class="ti ti-message"></i> Respond</button>
+              <button class="btn btn-outline btn-sm"><i class="ti ti-eye"></i> Investigate</button>
+              <button class="btn btn-success btn-sm"><i class="ti ti-check"></i> Resolve</button>
+            </div>
+            <span class="li-badge badge-amber" style="font-size:11px">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN ACTIVITY LOG -->
+      <div class="panel" id="panel-admin-log">
+        <div class="page-header">
+          <div class="page-title">Activity Log</div>
+          <div class="page-sub">Full platform audit trail</div>
+        </div>
+        <div class="filter-bar">
+          <div class="search-input-wrap"><i class="ti ti-search"></i><input type="text" placeholder="Search events…"></div>
+          <button class="filter-chip active">All Events</button>
+          <button class="filter-chip">User Actions</button>
+          <button class="filter-chip">Doctor Events</button>
+          <button class="filter-chip">Admin Actions</button>
+          <button class="filter-chip">Errors</button>
+        </div>
+        <div class="card">
+          <div class="log-item">
+            <div class="log-badge" style="background:rgba(26,140,92,0.1)"><i class="ti ti-shield-check" style="color:#1A8C5C;font-size:13px"></i></div>
+            <div class="log-body"><div class="log-action">Admin verified Dr. Adeel Khan</div><div class="log-detail">Admin: superadmin@healthsync.pk · IP: 192.168.1.10</div></div>
+            <div class="log-time">12:32 PM</div>
+          </div>
+          <div class="log-item">
+            <div class="log-badge" style="background:rgba(24,95,165,0.1)"><i class="ti ti-user-plus" style="color:#185FA5;font-size:13px"></i></div>
+            <div class="log-body"><div class="log-action">New patient registered</div><div class="log-detail">Sana Naseem · sana@email.com · Karachi</div></div>
+            <div class="log-time">12:07 PM</div>
+          </div>
+          <div class="log-item">
+            <div class="log-badge" style="background:rgba(26,83,92,0.08)"><i class="ti ti-lock-open" style="color:#1A535C;font-size:13px"></i></div>
+            <div class="log-body"><div class="log-action">Permission granted</div><div class="log-detail">Ayesha Zaidi → Dr. Sara Raza (Full Access, exp 30 May)</div></div>
+            <div class="log-time">11:45 AM</div>
+          </div>
+          <div class="log-item">
+            <div class="log-badge" style="background:rgba(26,83,92,0.08)"><i class="ti ti-upload" style="color:#1A535C;font-size:13px"></i></div>
+            <div class="log-body"><div class="log-action">Record uploaded by doctor</div><div class="log-detail">Dr. Sara Raza → Ayesha Zaidi · Prescription · 0.4 MB</div></div>
+            <div class="log-time">10:55 AM</div>
+          </div>
+          <div class="log-item">
+            <div class="log-badge" style="background:rgba(192,57,43,0.1)"><i class="ti ti-alert-circle" style="color:#C0392B;font-size:13px"></i></div>
+            <div class="log-body"><div class="log-action">Complaint filed</div><div class="log-detail">Ayesha Zaidi reported incorrect prescription upload</div></div>
+            <div class="log-time">10:22 AM</div>
+          </div>
+          <div class="log-item">
+            <div class="log-badge" style="background:rgba(212,130,10,0.1)"><i class="ti ti-ban" style="color:#d4820a;font-size:13px"></i></div>
+            <div class="log-body"><div class="log-action">User suspended</div><div class="log-detail">Admin suspended Muhammad Farhan · Reason: Policy violation</div></div>
+            <div class="log-time">9:30 AM</div>
+          </div>
+          <div class="log-item">
+            <div class="log-badge" style="background:rgba(26,140,92,0.1)"><i class="ti ti-database" style="color:#1A8C5C;font-size:13px"></i></div>
+            <div class="log-body"><div class="log-action">Automated system backup</div><div class="log-detail">Full backup completed · 48.2 GB · Duration 4m 12s</div></div>
+            <div class="log-time">8:00 AM</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </div><!-- /main-area -->
+</div><!-- /app -->
+</div><!-- /#dashboard-view -->
+
+<script>
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);
+});
+
+// PARTICLES
+(function(){
+  const container=document.getElementById('particles');
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;opacity:${0.3+Math.random()*0.4}`;
+    container.appendChild(p);
+  }
+})();
+
+// SCROLL REVEAL (general)
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// HOW IT WORKS — sequential step animation
+const howGrid = document.querySelector('.how-grid');
+const howSteps = document.querySelectorAll('.how-step');
+const howFill = document.getElementById('howConnectorFill');
+let howAnimated = false;
+
+const howObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting && !howAnimated) {
+      howAnimated = true;
+      // Trigger connector fill
+      howGrid.classList.add('steps-visible');
+      // Stagger each step
+      howSteps.forEach((step, i) => {
+        setTimeout(() => {
+          step.classList.add('step-visible');
+        }, i * 180);
+      });
+      howObserver.disconnect();
+    }
+  });
+}, {threshold: 0.25});
+
+if(howGrid) howObserver.observe(howGrid);
+
+// SMOOTH NAV
+document.querySelectorAll('.nav-link').forEach(link=>{
+  link.addEventListener('click',function(e){
+    e.preventDefault();
+    const id=this.getAttribute('href').replace('#','');
+    document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// MODAL
+function openLogin(role){
+  if(role) { currentRole = role; selRole(role); }
+  document.getElementById('loginModal').classList.add('open');
+}
+function closeLogin(){document.getElementById('loginModal').classList.remove('open');}
+function handleOverlayClick(e){if(e.target===document.getElementById('loginModal'))closeLogin();}
+function selRole(r){
+  currentRole = r;
+  ['patient','doctor','admin'].forEach(x=>{
+    const el = document.getElementById('ro-'+x);
+    if(el) el.classList.toggle('sel',x===r);
+  });
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin();});
+
+
+
+// ─── State ───
+let currentRole = 'patient';
+let isSignup = false;
+
+const ROLES = {
+  patient: {
+    name: 'Ayesha Zaidi', initials: 'AZ', role: 'Patient',
+    icon: 'ti-user-heart', roleText: 'Patient',
+    nav: [
+      {id:'dashboard',icon:'ti-layout-dashboard',label:'Dashboard'},
+      {id:'records',icon:'ti-files',label:'My Records'},
+      {id:'doctors',icon:'ti-stethoscope',label:'Find Doctors'},
+      {id:'appointments',icon:'ti-calendar-event',label:'Appointments'},
+      {id:'permissions',icon:'ti-shield-check',label:'Permissions'},
+    ],
+    defaultPanel: 'patient-dashboard'
+  },
+  doctor: {
+    name: 'Dr. Sara Raza', initials: 'SR', role: 'Doctor',
+    icon: 'ti-stethoscope', roleText: 'Doctor',
+    nav: [
+      {id:'dashboard',icon:'ti-layout-dashboard',label:'Dashboard'},
+      {id:'patients',icon:'ti-users',label:'My Patients'},
+      {id:'appointments',icon:'ti-calendar-event',label:'Appointments'},
+      {id:'upload',icon:'ti-upload',label:'Upload Records'},
+      {id:'profile',icon:'ti-user',label:'Profile'},
+    ],
+    defaultPanel: 'doctor-dashboard'
+  },
+  admin: {
+    name: 'Admin', initials: 'AD', role: 'Admin',
+    icon: 'ti-shield-check', roleText: 'Admin',
+    nav: [
+      {id:'dashboard',icon:'ti-layout-dashboard',label:'Dashboard'},
+      {id:'verify',icon:'ti-shield-check',label:'Verify Doctors'},
+      {id:'users',icon:'ti-users',label:'Manage Users'},
+      {id:'complaints',icon:'ti-alert-circle',label:'Complaints'},
+      {id:'log',icon:'ti-list-check',label:'Activity Log'},
+    ],
+    defaultPanel: 'admin-dashboard'
+  }
+};
+
+// ─── Auth ───
+function selectRole(role, el) {
+  currentRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleAuthMode() {
+  isSignup = !isSignup;
+  const sf = document.getElementById('signup-fields');
+  sf.style.display = isSignup ? 'block' : 'none';
+  document.getElementById('auth-mode-title').textContent = isSignup ? 'Create account' : 'Welcome back';
+  document.getElementById('auth-mode-sub').textContent = isSignup ? 'Join HealthSync today' : 'Sign in to access your dashboard';
+  document.getElementById('auth-btn-label').textContent = isSignup ? 'Sign Up' : 'Sign In';
+  document.getElementById('auth-toggle-text').textContent = isSignup ? 'Already have an account?' : "Don't have an account?";
+  document.getElementById('auth-toggle-link').textContent = isSignup ? ' Sign in' : ' Sign up';
+  document.getElementById('forgot-link').style.display = isSignup ? 'none' : 'block';
+}
+
+function enterDashboard() {
+  const role = ROLES[currentRole];
+  // Update sidebar
+  document.getElementById('sb-role-icon').className = `ti ${role.icon}`;
+  document.getElementById('sb-role-text').textContent = role.roleText;
+  document.getElementById('sb-name').textContent = role.name;
+  document.getElementById('sb-user-role').textContent = role.role;
+  document.getElementById('sb-avatar').textContent = role.initials;
+  document.getElementById('tb-avatar').textContent = role.initials;
+  document.getElementById('tb-name').textContent = role.name.split(' ')[0] + ' ' + (role.name.split(' ')[1]||'')[0] + '.';
+
+  buildSidebar(role);
+  showPanel('dashboard');
+
+  // Show app shell (auth-screen is suppressed via CSS)
+  const appEl = document.getElementById('app');
+  if (appEl) { appEl.style.display = 'flex'; appEl.classList.add('visible'); }
+
+  buildCalendar();
+  buildChart();
+}
+
+function buildSidebar(role) {
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = role.nav.map(item => `
+    <div class="sb-item" data-panel="${currentRole}-${item.id}" onclick="showPanel('${item.id}')">
+      <i class="ti ${item.icon}"></i>
+      <span>${item.label}</span>
+    </div>
+  `).join('');
+}
+
+// ─── Navigation ───
+function showPanel(id) {
+  // Normalize: strip any role prefix (patient-, doctor-, admin-) to get short id
+  const shortId = id.replace(/^(patient|doctor|admin)-/, '');
+  const fullId = `panel-${currentRole}-${shortId}`;
+
+  // Deactivate all panels, activate target with smooth fade
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(fullId);
+  if (target) target.classList.add('active');
+
+  // Sidebar active state
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  const sbItem = document.querySelector(`[data-panel="${currentRole}-${shortId}"]`);
+  if (sbItem) sbItem.classList.add('active');
+
+  // Topbar title
+  const role = ROLES[currentRole];
+  const navItem = role.nav.find(n => n.id === shortId);
+  document.getElementById('topbar-title').textContent = navItem ? navItem.label : 'Dashboard';
+
+  // Scroll content area to top
+  const ca = document.getElementById('content-area');
+  if (ca) ca.scrollTop = 0;
+
+  closeSidebar();
+}
+
+// ─── Sidebar toggle (mobile) ───
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sidebar-overlay');
+  sb.classList.toggle('mobile-open');
+  ov.classList.toggle('visible');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('sidebar-overlay').classList.remove('visible');
+}
+
+// ─── Notifications ───
+function toggleNotif(el) {
+  const panel = document.getElementById('notif-panel');
+  panel.classList.toggle('open');
+  document.getElementById('profile-dropdown').classList.remove('open');
+  event.stopPropagation();
+}
+function toggleProfile(el) {
+  el.classList.toggle('open');
+  document.getElementById('notif-panel').classList.remove('open');
+  event.stopPropagation();
+}
+document.addEventListener('click', () => {
+  document.getElementById('notif-panel').classList.remove('open');
+  document.getElementById('profile-dropdown').classList.remove('open');
+});
+
+// ─── Logout ───
+function logout() {
+  document.getElementById('app').classList.remove('visible');
+  document.getElementById('auth-screen').classList.remove('hidden');
+  currentRole = 'patient';
+  document.querySelectorAll('.role-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+}
+
+// ─── Mini calendar ───
+function buildCalendar() {
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  const apptDays = [24, 25, 28, 29, 31];
+  let html = '';
+  const firstDay = 5; // May 2026 starts Friday (index from Mon=0)
+  const days = 31;
+  // fill blanks
+  for (let b = 0; b < firstDay; b++) html += `<div class="cal-day other-month">${31 - firstDay + b + 1}</div>`;
+  for (let d = 1; d <= days; d++) {
+    const isToday = d === 24;
+    const hasAppt = apptDays.includes(d);
+    const cls = isToday ? 'today' : hasAppt ? 'has-appt' : '';
+    html += `<div class="cal-day ${cls}">${d}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// ─── Mini bar chart ───
+function buildChart() {
+  const chart = document.getElementById('doc-chart');
+  if (!chart) return;
+  const vals = [4, 6, 5, 8, 6, 3, 6];
+  const max = Math.max(...vals);
+  chart.innerHTML = vals.map(v =>
+    `<div class="bar" style="height:${Math.round((v/max)*100)}%;transition-delay:${Math.random()*0.3}s"></div>`
+  ).join('');
+}
+
+
+// ════════════════════════════════════════════════════════
+// HEALTHSYNC — LANDING ↔ DASHBOARD INTEGRATION LAYER
+// ════════════════════════════════════════════════════════
+
+(function() {
+
+  // ── State ──────────────────────────────────────────────
+  const ROLE_LABELS = {
+    patient: 'Opening Patient Dashboard…',
+    doctor:  'Opening Doctor Dashboard…',
+    admin:   'Opening Admin Dashboard…'
+  };
+
+  // ── Helpers ────────────────────────────────────────────
+  function getOverlay()     { return document.getElementById('transition-overlay'); }
+  function getTrText()      { return document.getElementById('tr-role-text'); }
+  function getLandingView() { return document.getElementById('landing-view'); }
+  function getDashView()    { return document.getElementById('dashboard-view'); }
+  function getApp()         { return document.getElementById('app'); }
+  function getModal()       { return document.getElementById('loginModal'); }
+
+  // ── Update landing modal role-opt buttons ──────────────
+  function updateModalRoleSel(role) {
+    ['patient','doctor','admin'].forEach(r => {
+      const el = document.getElementById('ro-' + r);
+      if (el) el.classList.toggle('sel', r === role);
+    });
+  }
+
+  // ── selRole — called by landing modal role-opt buttons ──
+  // Extends the existing selRole to also update the landing modal UI
+  var _origSelRole = window.selRole;
+  window.selRole = function(r) {
+    currentRole = r;
+    if (_origSelRole) _origSelRole(r);
+    updateModalRoleSel(r);
+  };
+
+  // ── openLogin — entry point from landing CTAs ──────────
+  window.openLogin = function(role) {
+    if (role) {
+      currentRole = role;
+      updateModalRoleSel(role);
+      // Also update the dashboard-side role buttons if present
+      ['patient','doctor','admin'].forEach(function(x) {
+        var el = document.getElementById('ro-' + x);
+        if (el) el.classList.toggle('sel', x === role);
+      });
+    }
+    const m = getModal();
+    if (m) m.classList.add('open');
+  };
+
+  // ── signUpAs — Who It's For CTA buttons ───────────────
+  window.signUpAs = function(role) {
+    window.openLogin(role);
+  };
+
+  // ── handleModalSignIn — Sign in button in modal ────────
+  window.handleModalSignIn = function() {
+    // Close modal
+    const m = getModal();
+    if (m) m.classList.remove('open');
+
+    // Show transition overlay
+    const overlay = getOverlay();
+    const trText  = getTrText();
+    if (trText) trText.textContent = ROLE_LABELS[currentRole] || 'Loading dashboard…';
+    if (overlay) overlay.classList.add('active');
+
+    // Fade out landing
+    const landingView = getLandingView();
+    if (landingView) landingView.classList.add('fade-out');
+
+    setTimeout(function() {
+      // Hide landing
+      if (landingView) landingView.style.display = 'none';
+
+      // Mark body as in-dashboard to hide fixed landing navbar
+      document.body.classList.add('in-dashboard');
+
+      // Show dashboard wrapper
+      const dashView = getDashView();
+      if (dashView) dashView.classList.add('visible');
+
+      // Force #app to flex
+      const app = getApp();
+      if (app) { app.style.display = 'flex'; app.classList.add('visible'); }
+
+      // Boot the dashboard for this role
+      enterDashboard();
+
+      // Fade out overlay
+      setTimeout(function() {
+        if (overlay) overlay.classList.remove('active');
+      }, 350);
+    }, 680);
+  };
+
+  // ── logout — return to landing ─────────────────────────
+  window.logout = function() {
+    const overlay = getOverlay();
+    const trText  = getTrText();
+    if (trText) trText.textContent = 'Returning to homepage…';
+    if (overlay) overlay.classList.add('active');
+
+    setTimeout(function() {
+      // Hide dashboard
+      const dashView = getDashView();
+      if (dashView) dashView.classList.remove('visible');
+      const app = getApp();
+      if (app) { app.style.display = ''; app.classList.remove('visible'); }
+
+      // Remove dashboard mode body class
+      document.body.classList.remove('in-dashboard');
+
+      // Show landing
+      const landingView = getLandingView();
+      if (landingView) { landingView.style.display = ''; landingView.classList.remove('fade-out'); }
+
+      // Reset state
+      currentRole = 'patient';
+      updateModalRoleSel('patient');
+
+      // Dismiss overlay
+      setTimeout(function() {
+        if (overlay) overlay.classList.remove('active');
+      }, 100);
+    }, 600);
+  };
+
+})(); // end IIFE
+
+// ── Filter chips (keep from original dashboard JS) ──────
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('filter-chip')) {
+    var parent = e.target.parentElement;
+    parent.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+    e.target.classList.add('active');
+  }
+});
+</script>
+</body>
+</html>
